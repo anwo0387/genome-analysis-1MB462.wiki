@@ -9,20 +9,28 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 ### Analyses
 
 #### Data Preprocessing
-- Illumina DNA and RNA reads trimming : trimming the illumina DNA and RNA reads using Trimmomatic with controls for reads quality using fastQC.
 
-#### Genome Assembly
-- Long genome assembly of Nanopore reads using Canu and mapping of Illumina short reads (that we trimmed in the "Data Preprocession" step) to it using BWA. 
-- Assembly polishing: using BWA mapping of Illumina DNA read, we polish the long-read assembly with Pilon and QUAST to evaluate the resulting genome assembly.
+- **Quality control and trimming of Illumina DNA and RNA reads** is performed using **FastQC** for initial quality assessment, followed by **Trimmomatic** to remove adapter sequences and low-quality bases. Post‑trimming quality control is conducted to ensure sufficient read quality for downstream analyses.
 
-#### Mapping and Genome Assembly
-- Mapping of Illumina RNA reads against our polished genome assembly of chromosome 3 (from the "Genome Assembly" step) using STAR.
-- Structural Annotation of our genome assembly using the RNA reads mapping. We also use the proteome information to evaluate the assembly with BUSCO software.
-- Functional Annotation of our assembly already annotated with structural information using EggNOGmapper.
+#### Genome Assembly and Polishing
 
-#### Patterns of genes expression
-- RNA Reads counting using HTSeq for protein coding genes annotated in the genome assembly.
-- Analysis of the differential gene expression using DESEq2.
+-   **De novo genome assembly of chromosome 3** is performed using Nanopore long reads and the assembler **Canu**, producing an initial draft assembly.
+-   **Illumina DNA reads**, previously trimmed during preprocessing, are mapped to the draft assembly using **BWA** to identify sequencing errors.
+-   **Assembly polishing** is carried out with **Pilon**, using the mapped Illumina reads to improve base‑level accuracy.
+-   The quality of the polished assembly is evaluated using **QUAST**, providing assembly statistics such as contiguity and length distribution.
+
+#### Read Mapping and Genome Annotation
+
+-   **Illumina RNA‑seq reads** are mapped to the polished genome assembly using **STAR**.
+-   **Structural annotation** of the genome is performed based on RNA‑seq evidence, enabling the identification of gene models, using **BRAKER3**.
+-   **Assembly completeness** is assessed using **BUSCO**, by searching for conserved single‑copy orthologs.
+-   **Functional annotation** is performed using **EggNOG-mapper**, assigning putative functions to predicted genes based on orthology.
+
+#### Gene Expression Analysis
+
+-   **Read counting** for annotated protein‑coding genes is performed using **HTSeq**.
+-   **Differential gene expression analysis** is conducted using **DESeq2**, allowing the identification of genes with significant expression differences between conditions.
+
 
 ## Pipeline
 
@@ -35,10 +43,11 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 | Illumina Quality Control (DNA & RNA reads)   | FastQC   | 1h   | .   |
 | Illumina reads Trimming   | Trimmomatic   | 8h (DNA + RNA files)   | .   |
 | Illumina Quality Control (DNA & RNA reads)   | FastQC   | 1h   | .   |
-| DNA Assembly  | Canu   | 17h   | Yes! **16 April**    |
+| Nanopore DNA Assembly  | Canu   | 17h   | Yes! **16 April**    |
+| Illumina Reads Maping   | BWA   | <2h   | .  |
 | Assembly Polishing   | Pilon   | 12h   | Yes! **21 April**   |
 | Genome Assembly Quality Assessment   | QUAST   | <1h   | .   |
-| Maping   | STAR   | <1h   | Yes! **5 May**   |
+| RNA Maping   | STAR   | <1h   | Yes! **5 May**   |
 | Structural Annotation   | BRAKER3   | <1h   | .   |
 | Structural Annotation Quality Assessment   | BUSCO   | <1h   | .   |
 | Functional Annotation   | EggNOGmapper   | 2h   | Yes! **11 May**   |
@@ -46,6 +55,12 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 | Differential Gene Expression   | DESeq2  | <1h   | Yes! **19 May**   |
 
 ## Data Management
+#### Files management
+A total of 32 GB of disk space is available for this project. To use this space efficiently, symbolic links are used whenever possible, particularly for raw input data, in order to avoid unnecessary duplication.
+
+Large intermediate files generated during the analysis are removed once they are no longer needed and after results have been validated. To further reduce storage usage, large files such as FASTQ, SAM, and BAM files are stored in compressed format. Files are decompressed on the fly during processing, whenever supported by the software, to minimize disk usage while maintaining reproducibility.
+
+### Directories Structure
 genome_analyses/ <br>
 ⊢——— analyses <br>
 |&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⊢——— 01_preprocessing <br>
