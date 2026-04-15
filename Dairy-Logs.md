@@ -1,0 +1,1 @@
+15/04/2026 :  Launched canu "canu_assembly.sh" slurm (Submitted batch job 4911874 on cluster pelle)
