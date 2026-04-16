@@ -56,7 +56,7 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 
 ## Data Management
 #### Files management
-A total of 32 GB of disk space is available for this project. To use this space efficiently, symbolic links are used whenever possible, particularly for raw input data, in order to avoid unnecessary duplication.
+A total of 64 GB of disk space is available for this project. To use this space efficiently, symbolic links are used whenever possible, particularly for raw input data, in order to avoid unnecessary duplication.
 
 Large intermediate files generated during the analysis are removed once they are no longer needed and after results have been validated. To further reduce storage usage, large files such as FASTQ, SAM, and BAM files are stored in compressed format. Files are decompressed on the fly during processing, whenever supported by the software, to minimize disk usage while maintaining reproducibility.
 
