@@ -1,23 +1,46 @@
+## 🧬 Analysis Pipeline
 
-### Analysis
-| Analysis | Steps | Status | Comments |
-|:-----------|:-----------|:-----------|:-----------|
-| **1. Data Processing**<br> &nbsp;*quality control* | ▣ A. Pre-trimming<br>&nbsp;&nbsp;• RNA,DNA <br>▢ B. Post-trimming<br>&nbsp;&nbsp;• RNA,DNA | 🪸 Not Started | / |
-| **1'. Data Processing**<br> &nbsp;*trimming* | ▢ A. RNA<br>▢ B. DNA | 🪸 Not Started | / |
-| **2. Genome Assembly** | ▣ Assembly of Chr 3 with Canu <br>▢ Mapping of Illumina Reads | 🔄 In Progress | *Waiting for QC on Illumina reads* |
-| **3. Assembly Polishing** | ▢ A. Pilon with Illumina Reads <br>▢ B. Quality evaluation with QUAST | 🪸 Not Started | *Waiting for the Genome Assembly* |
-| &nbsp;&nbsp; |  |  |  |
-| **4. Read Mapping** | ▢ RNA-seq to genome assembly | 🪸 Not Started | / |
-| **5. Structural Annotation** | ▢ A. BRAKER3 with RNA-seq <br>▢ B. BUSCO for completeness | 🪸 Not Started | / |
-| **6. Functional Annotation** | ▢ EggNOG-mapper | 🪸 Not Started | / |
-| &nbsp;&nbsp; |  |  |  |
-| **7. Gene Expression Analysis** | ▢ A. Reads count with HTSeq <br>▢ B. Differential Expression with DESeq2 | 🪸 Not Started |  |
+### 1. Data Processing
+| Step | Task | Status | Notes |
+|------|------|--------|-------|
+| 1A | Pre-trimming QC (RNA, DNA) | ✅ Complete | |
+| 1B | Post-trimming QC (RNA, DNA) | 🔄 In Progress | |
+| 1C | Trimming (RNA) | 📀 Not Started | |
+| 1D | Trimming (DNA) | 🔄 In Progress | |
 
-#### Status
-- ▢▣
-- ✅ Complete
-- 🔄 In Progress
-- ⏳ Planned
-- 🐠 In the queue
-- 🪸 Not Started
-- ❌ Failed
+---
+
+### 2. Genome Assembly
+| Step | Task | Status | Notes |
+|------|------|--------|-------|
+| 2A | Chr 3 assembly (Canu) | ✅ Complete | |
+| 2B | Illumina read mapping | ❌ Blocked | Waiting for QC |
+
+---
+
+### 3. Assembly Polishing
+| Step | Task | Status | Notes |
+|------|------|--------|-------|
+| 3A | Pilon polishing | ❌ Blocked | |
+| 3B | QUAST evaluation | ❌ Blocked | Waiting for assembly |
+
+---
+
+### 4. Genome Annotation and Differential Expression
+| Step | Task | Status | Notes |
+|------|------|--------|-------|
+| 4A | RNA-seq mapping | ❌ Blocked | |
+| 5A | BRAKER3 structural annotation | ❌ Blocked | |
+| 5B | BUSCO assembly completeness | ❌ Blocked | |
+| 6A | EggNOG functionnal annotation | ❌ Blocked | |
+| 7A | HTSeq Read counts | ❌ Blocked | |
+| 7B | DESeq2 Differential expression analysis | ❌ Blocked | |
+
+---
+
+## 📊 Status Legend
+- ✅ Complete  
+- 🔄 In Progress  
+- ⏳ Planned  
+- ❌ Blocked
+- 📀 Not Started 
