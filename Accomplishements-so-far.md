@@ -2,7 +2,7 @@
 ### Analysis
 | Analysis | Steps | Status | Comments |
 |:-----------|:-----------|:-----------|:-----------|
-| **1. Data Processing**<br> &nbsp;*quality control* | ▢ A. Pre-trimming<br>&nbsp;&nbsp;• RNA,DNA <br>▢ B. Post-trimming<br>&nbsp;&nbsp;• RNA,DNA | 🪸 Not Started | / |
+| **1. Data Processing**<br> &nbsp;*quality control* | ▣ A. Pre-trimming<br>&nbsp;&nbsp;• RNA,DNA <br>▢ B. Post-trimming<br>&nbsp;&nbsp;• RNA,DNA | 🪸 Not Started | / |
 | **1'. Data Processing**<br> &nbsp;*trimming* | ▢ A. RNA<br>▢ B. DNA | 🪸 Not Started | / |
 | **2. Genome Assembly** | ▣ Assembly of Chr 3 with Canu <br>▢ Mapping of Illumina Reads | 🔄 In Progress | *Waiting for QC on Illumina reads* |
 | **3. Assembly Polishing** | ▢ A. Pilon with Illumina Reads <br>▢ B. Quality evaluation with QUAST | 🪸 Not Started | *Waiting for the Genome Assembly* |
