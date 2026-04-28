@@ -40,14 +40,14 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 
 | Analysis | Software | Time | Time Checkpoint ? |
 |----------|----------|----------|----------|
-| Illumina Quality Control (DNA & RNA reads)   | FastQC   | 1h   | .   |
-| Illumina reads Trimming   | Trimmomatic   | 8h (DNA + RNA files)   | .   |
-| Illumina Quality Control (DNA & RNA reads)   | FastQC   | 1h   | .   |
-| Nanopore DNA Assembly  | Canu   | 17h   | Yes! **16 April**    |
-| Illumina Reads Maping   | BWA   | <2h   | .  |
-| Assembly Polishing   | Pilon   | 12h   | Yes! **21 April**   |
-| Genome Assembly Quality Assessment   | QUAST   | <1h   | .   |
-| RNA Maping   | STAR   | <1h   | Yes! **5 May**   |
+| 🍏 Illumina Quality Control (DNA & RNA reads)   | FastQC   | 1h   | .   |
+| 🍎 Illumina reads Trimming   | Trimmomatic   | 8h (DNA + RNA files)   | .   |
+| 🍎 Illumina Quality Control (DNA & RNA reads)   | FastQC   | 1h   | .   |
+| 🍎 Nanopore DNA Assembly  | Canu   | 17h   | Yes! **16 April**    |
+| 🍎 Illumina Reads Maping   | BWA   | <2h   | .  |
+| 🍎 Assembly Polishing   | Pilon   | 12h   | Yes! **21 April**   |
+| 🍎 Genome Assembly Quality Assessment   | QUAST   | <1h   | .   |
+| 🧿 RNA Maping   | STAR   | <1h   | Yes! **5 May** *Achived on 29 Apr* 🔥 |
 | Structural Annotation   | BRAKER3   | <1h   | .   |
 | Structural Annotation Quality Assessment   | BUSCO   | <1h   | .   |
 | Functional Annotation   | EggNOGmapper   | 2h   | Yes! **11 May**   |
@@ -112,3 +112,4 @@ genome_analyses/
 
 ## Disclosure on use of AI tools
 DeepL LLM was used to provide grammar and style revisions
+Copilot and Uppmax Doc AI used to write and optimise slurm jobs
