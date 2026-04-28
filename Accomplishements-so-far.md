@@ -4,9 +4,9 @@
 | Step | Task | Status | Notes |
 |------|------|--------|-------|
 | 1A | Pre-trimming QC (RNA, DNA) | ✅ Complete | |
-| 1B | Post-trimming QC (RNA, DNA) | 🔄 In Progress | |
-| 1C | Trimming (RNA) | 📀 Not Started | |
-| 1D | Trimming (DNA) | 🔄 In Progress | |
+| 1B | Post-trimming QC (RNA, DNA) | ✅ Complete | RNA not trimmed |
+| 1C | Trimming (DNA) | ✅ Complete | No extravagant improvement |
+| 1D | Trimming (RNA) | ❌ Cancelled | Alignment rate already ≥90% |
 
 ---
 
@@ -14,15 +14,15 @@
 | Step | Task | Status | Notes |
 |------|------|--------|-------|
 | 2A | Chr 3 assembly (Canu) | ✅ Complete | |
-| 2B | Illumina read mapping | ❌ Blocked | Waiting for QC |
+| 2B | Illumina read mapping | ✅ Complete | done with untrimmed reads |
 
 ---
 
 ### 3. Assembly Polishing
 | Step | Task | Status | Notes |
 |------|------|--------|-------|
-| 3A | Pilon polishing | ❌ Blocked | |
-| 3B | QUAST evaluation | ❌ Blocked | Waiting for assembly |
+| 3A | Pilon polishing | 🔄 In Progress | |
+| 3B | QUAST evaluation | ❌ Blocked | |
 
 ---
 
