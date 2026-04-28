@@ -21,15 +21,15 @@
 ### 3. Assembly Polishing
 | Step | Task | Status | Notes |
 |------|------|--------|-------|
-| 3A | Pilon polishing | 🔄 In Progress | |
-| 3B | QUAST evaluation | ❌ Blocked | |
+| 3A | Pilon polishing | ✅ Complete | |
+| 3B | QUAST evaluation | ✅ Complete | |
 
 ---
 
 ### 4. Genome Annotation and Differential Expression
 | Step | Task | Status | Notes |
 |------|------|--------|-------|
-| 4A | RNA-seq mapping | ❌ Blocked | |
+| 4A | RNA-seq mapping | 🔄 In Progress | |
 | 5A | BRAKER3 structural annotation | ❌ Blocked | |
 | 5B | BUSCO assembly completeness | ❌ Blocked | |
 | 6A | EggNOG functionnal annotation | ❌ Blocked | |
