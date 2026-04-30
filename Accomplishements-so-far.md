@@ -29,8 +29,8 @@
 ### 4. Genome Annotation and Differential Expression
 | Step | Task <img width=200/> | Status | Notes <img width=160/> |
 |------|------|--------|-------|
-| 4A | RNA-seq mapping | 🔄 In Progress | |
-| 5A | BRAKER3 structural annotation | ❌ Blocked | |
+| 4A | RNA-seq mapping | ✅ Complete | STAR failed, switched to HISAT2 |
+| 5A | BRAKER3 structural annotation | ⏳ Planned | |
 | 5B | BUSCO assembly completeness | ❌ Blocked | |
 | 6A | EggNOG functionnal annotation | ❌ Blocked | |
 | 7A | HTSeq Read counts | ❌ Blocked | |
