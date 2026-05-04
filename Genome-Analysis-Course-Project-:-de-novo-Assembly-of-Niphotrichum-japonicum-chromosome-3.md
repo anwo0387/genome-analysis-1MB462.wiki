@@ -45,8 +45,7 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 ![project pipeline](https://github.com/anwo0387/genome-analysis-1MB462/blob/week1/Project%20Plan02.drawio.png)
 
 ## Timeframe
-
-## Timeframe
+> EDIT 04MAY: Introduction of extra analysis
 
 | ✅ Done | Analysis | Software | Estimated Time | Time Checkpoint |
 |-------|---------|---------|---------------|----------------|
@@ -76,6 +75,7 @@ A total of 64 GB of disk space is available for this project. To use this spac
 Large intermediate files generated during the analysis are removed once they are no longer needed and after results have been validated. To further reduce storage usage, large files such as FASTQ, SAM, and BAM files are stored in compressed format. Files are decompressed on the fly during processing, whenever supported by the software, to minimize disk usage while maintaining reproducibility.
 
 ### Directories Structure
+> EDIT 04MAY: Introduction of extra analysis
 ```
 genome_analyses/
 ├── analyses/
