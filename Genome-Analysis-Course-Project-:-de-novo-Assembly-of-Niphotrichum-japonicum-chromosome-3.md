@@ -3,6 +3,8 @@
 ## Description of the project
 This project aims to reproduce and extend selected analyses from Zhou et al. (2023) using their publicly available raw data, with the objective of re‑evaluating the authors’ biological conclusions. Specifically, we will perform a de novo assembly of chromosome 3 of _Niphotrichum japonicum_ and analyze gene expression patterns across a gradient of heat‑stress conditions.
 
+> EDIT 04MAY: In addition to the core analysis, supplementary assessments will be performed to further characterize assembly quality and genome organization. The assembly quality will be additionnally assessed using  and we will look at the content of the transposon elements of chromosome 3 of _Niphotrichum japonicum_.
+
 ## Goals
 Using the source data provided by Zhou et al. (2023) — including Illumina DNA and RNA‑seq reads as well as Nanopore long reads — the goal of this project is to gain practical experience with bioinformatics tools commonly used for genome assembly and gene expression analysis. The workflow will cover the entire analysis pipeline, from raw data preprocessing to genome assembly, read mapping, structural and functional annotation, and differential gene expression analysis. Through this process, we will encounter realistic challenges typical of real‑world bioinformatics projects and develop the skills needed to address them in future academic and research settings.
 
@@ -17,7 +19,8 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 -   **De novo genome assembly of chromosome 3** is performed using Nanopore long reads and the assembler **Canu**, producing an initial draft assembly.
 -   **Illumina DNA reads**, previously trimmed during preprocessing, are mapped to the draft assembly using **BWA** to identify sequencing errors.
 -   **Assembly polishing** is carried out with **Pilon**, using the mapped Illumina reads to improve base‑level accuracy.
--   The quality of the polished assembly is evaluated using **QUAST**, providing assembly statistics such as contiguity and length distribution.
+-   The quality of the polished assembly is evaluated using **QUAST**, providing assembly statistics such as contiguity and length distribution. 
+> EDIT 04MAY: Addittional base-level assembly accuracy will be evaluated using **Merqury**, providing k-mers based metrics of the assembly quality.
 
 #### Read Mapping and Genome Annotation
 
@@ -31,6 +34,11 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 -   **Read counting** for annotated protein‑coding genes is performed using **HTSeq**.
 -   **Differential gene expression analysis** is conducted using **DESeq2**, allowing the identification of genes with significant expression differences between conditions.
 
+### Extra Analysis : Transposable elements
+> EDIT 04MAY: Introduction of extra analysis
+- **De novo identification and annotation of repetitive elements** on Chr03 are performed using **RepeatModeler** to generate a custom repeat library, followed by **RepeatMasker** to annotate and soft‑mask repetitive regions in the assembly.
+- **Transposable element composition of Chr03** is summarised based on the the contribution of different transposable element classes to chromosome 3 using **RepeatMasker** annotation from the de novo identificiation step. These results are then compared qualitatively with genome‑wide repeat proportions reported by Zhou et al. (2023).
+- **Spatial relationship between genes and transposable elements** is explored by producing Gene density and TE density profiles along Chr0 based on Chr03 **BRAKER3** gene annotations and **RepeatMasker** TE annotations.
 
 ## Pipeline
 
@@ -38,21 +46,28 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 
 ## Timeframe
 
-| Analysis | Software | Time | Time Checkpoint ? |
-|----------|----------|----------|----------|
-| 🍏 Illumina Quality Control (DNA & RNA reads)   | FastQC   | 1h   | .   |
-| 🍎 Illumina reads Trimming   | Trimmomatic   | 8h (DNA + RNA files)   | .   |
-| 🍎 Illumina Quality Control (DNA & RNA reads)   | FastQC   | 1h   | .   |
-| 🍎 Nanopore DNA Assembly  | Canu   | 17h   | Yes! **16 April**    |
-| 🍎 Illumina Reads Maping   | BWA   | <2h   | .  |
-| 🍎 Assembly Polishing   | Pilon   | 12h   | Yes! **21 April**   |
-| 🍎 Genome Assembly Quality Assessment   | QUAST   | <1h   | .   |
-| 🧿 RNA Maping   | STAR   | <1h   | Yes! **5 May** *Achived on 29 Apr* 🔥 |
-| Structural Annotation   | BRAKER3   | <1h   | .   |
-| Structural Annotation Quality Assessment   | BUSCO   | <1h   | .   |
-| Functional Annotation   | EggNOGmapper   | 2h   | Yes! **11 May**   |
-| Read Counting   | HTSeq   | 12h   | Yes! **13 May**   |
-| Differential Gene Expression   | DESeq2  | <1h   | Yes! **19 May**   |
+## Timeframe
+
+| ✅ Done | Analysis | Software | Estimated Time | Time Checkpoint |
+|-------|---------|---------|---------------|----------------|
+| ✅ | Illumina quality control (DNA & RNA reads) | FastQC | ~1 h | . |
+| ✅ | Illumina read trimming | Trimmomatic | ~8 h (DNA + RNA) | . |
+| ✅ | Post-trimming quality control | FastQC | ~1 h | . |
+| ✅ | Nanopore DNA assembly (Chr03) | Canu | ~17 h | ✅ **16 April** |
+| ✅ | Illumina DNA read mapping | BWA | \<2 h | . |
+| ✅ | Assembly polishing | Pilon | ~12 h | ✅ **21 April** |
+| ✅ | Assembly quality assessment (structure) | QUAST | \<1 h | . |
+| 🕥 | 🧪 Assembly quality assessment (base-level accuracy) | Merqury | ~2–3 h | . |
+| ✅ | RNA-seq read mapping | STAR | \<1 h | ✅ **5 May** *(achieved 29 Apr)* 🔥 |
+| 🕥 | Structural genome annotation | BRAKER3 | \<1 h (annotation step) | . |
+| 🔳 | Structural annotation quality assessment | BUSCO | \<1 h | . |
+| 🔳 | Functional annotation | eggNOG-mapper | ~2 h | . |
+| 🔳 | Read counting | HTSeq | ~12 h | 🔳 . |
+| 🔳 | Differential gene expression | DESeq2 | \<1 h | 🔳 **11 May** |
+| 🔳 | 🧪 Transposable element identification | RepeatModeler | ~3–4 h (Chr03) | . |
+| 🔳 | 🧪 Transposable element annotation & masking | RepeatMasker | ~2 h (Chr03) | 🔳 **15 May** |
+
+🧪 extra analyses
 
 ## Data Management
 #### Files management
@@ -82,18 +97,25 @@ genome_analyses/
 │   │   │   ├── BUSCO_settings/
 │   │   │   └── BUSCO_report/
 │   │   └── eggNOGmapper_settings/
-│   └── 05_gene_expression/
-│       ├── HTSEq_settings/
-│       ├── DESeq2_settings/
-│       │   ├── DESeq2_settings/
-│       │   └── DESeq2_report/
+│   ├── 05_gene_expression/
+│   │   ├── HTSEq_settings/
+│   │   └── DESeq2_settings/
+│   │       ├── DESeq2_settings/
+│   │       └── DESeq2_report/
+│   └── 06_transposable_elements/
+│       ├── repeatmodeler_settings/
+│       ├── repeatmasker_settings/
+│       ├── TE_composition/
+│       └── TE_gene_density/
+│
 ├── code/
 │   ├── 00_gather_data.sh
 │   ├── 01_preprocessing.sh
 │   ├── 02_genome_assembly.sh
 │   ├── 03_mapping.sh
 │   ├── 04_annotation.sh
-│   └── 05_gene_expression.sh
+│   ├── 05_gene_expression.sh
+│   └── 06_transposable_elements.sh
 └── data/
     ├── 01_preprocessing/
     │   ├── illumina_DNA_trimmed/
@@ -106,8 +128,13 @@ genome_analyses/
     ├── 04_annotation/
     │   ├── structural_annotation/
     │   └── functional_settings/
-    └── 05_gene_expression/
-        └── HTSeq_counts/
+    ├── 05_gene_expression/
+    │   └── HTSeq_counts/
+    └── 06_transposable_elements/
+        ├── repeat_library/
+        ├── repeatmasker_annotation/
+        └── TE_density_results/
+
 ```
 
 ## Disclosure on use of AI tools
