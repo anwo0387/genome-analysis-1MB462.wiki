@@ -38,6 +38,19 @@
 
 ---
 
+### 5. Extra Analysis
+
+> EDIT 4MAY: Introduction of extra analysis
+
+| Step | Task <img width=200/> | Status | Notes <img width=160/> |
+|------|------|--------|-------|
+| 8A | MERKURY evaluation | 📀 Not Started |  |
+| 9A | RepeatModeler TE identification | 📀 Not Started |  |
+| 9B | RepeatMasker TE annotation | ❌ Blocked |  |  
+| 10A | DESeq2 Diff. TE expression analysis | ❌ Blocked |  |
+
+---
+
 ## 📊 Status Legend
 - ✅ Complete  
 - 🔄 In Progress  
