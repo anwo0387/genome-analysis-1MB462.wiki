@@ -36,9 +36,10 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 
 ### Extra Analysis : Transposable elements
 > EDIT 04MAY: Introduction of extra analysis
+> EDIT 05MAY: Change of extra analysis: TE differential expression instead of Spatial relationship between genes and transposable elements.
 - **De novo identification and annotation of repetitive elements** on Chr03 are performed using **RepeatModeler** to generate a custom repeat library, followed by **RepeatMasker** to annotate and soft‑mask repetitive regions in the assembly.
 - **Transposable element composition of Chr03** is summarised based on the the contribution of different transposable element classes to chromosome 3 using **RepeatMasker** annotation from the de novo identificiation step. These results are then compared qualitatively with genome‑wide repeat proportions reported by Zhou et al. (2023).
-- **Spatial relationship between genes and transposable elements** is explored by producing Gene density and TE density profiles along Chr0 based on Chr03 **BRAKER3** gene annotations and **RepeatMasker** TE annotations.
+- **Differential transposable elements expression** is conducted using **DESeq2**, to identify TE with significant expression differences between conditions.
 
 ## Pipeline
 
@@ -46,6 +47,7 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 
 ## Timeframe
 > EDIT 04MAY: Introduction of extra analysis
+> EDIT 05MAY: Change of extra analysis: TE differential expression instead of Spatial relationship between genes and transposable elements.
 
 | ✅ Done | Analysis | Software | Estimated Time | Time Checkpoint |
 |-------|---------|---------|---------------|----------------|
@@ -64,7 +66,9 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 | 🔳 | Read counting | HTSeq | ~12 h | 🔳 . |
 | 🔳 | Differential gene expression | DESeq2 | \<1 h | 🔳 **11 May** |
 | 🔳 | 🧪 Transposable element identification | RepeatModeler | ~3–4 h (Chr03) | . |
-| 🔳 | 🧪 Transposable element annotation & masking | RepeatMasker | ~2 h (Chr03) | 🔳 **15 May** |
+| 🔳 | 🧪 TE read counting | featureCounts | \<1 h | . |
+| 🔳 | 🧪 Differential TE expression analysis | DESeq2 | \<1 h | 🔳 **15 May** |
+
 
 🧪 extra analyses
 
@@ -76,6 +80,8 @@ Large intermediate files generated during the analysis are removed once they are
 
 ### Directories Structure
 > EDIT 04MAY: Introduction of extra analysis
+> EDIT 05MAY: Change of extra analysis: TE differential expression instead of Spatial relationship between genes and transposable elements.
+
 ```
 genome_analyses/
 ├── analyses/
@@ -83,30 +89,34 @@ genome_analyses/
 │   │   ├── fastqc_trimmed/
 │   │   ├── fastqc_raw/
 │   │   └── trimming/
+│   │
 │   ├── 02_genome_assembly/
 │   │   ├── canu_settings/
 │   │   ├── pilon_settings/
-│   │   └── quast_settings/
-│   │       ├── quast_settings/
-│   │       └── quast_report/
+│   │   ├── quast_settings/
+│   │   │   └── quast_report/
+│   │   └── merqury_settings/
+│   │       └── merqury_report/
+│   │
 │   ├── 03_mapping/
 │   │   └── star_settings/
+│   │
 │   ├── 04_annotation/
 │   │   ├── braker3_settings/
 │   │   ├── BUSCO_settings/
-│   │   │   ├── BUSCO_settings/
 │   │   │   └── BUSCO_report/
 │   │   └── eggNOGmapper_settings/
+│   │
 │   ├── 05_gene_expression/
-│   │   ├── HTSEq_settings/
+│   │   ├── HTSeq_settings/
 │   │   └── DESeq2_settings/
-│   │       ├── DESeq2_settings/
 │   │       └── DESeq2_report/
-│   └── 06_transposable_elements/
+│   │
+│   └── 06_transposable_element_expression/
 │       ├── repeatmodeler_settings/
 │       ├── repeatmasker_settings/
-│       ├── TE_composition/
-│       └── TE_gene_density/
+│       ├── TE_featureCounts_settings/
+│       └── TE_DESeq2_settings/
 │
 ├── code/
 │   ├── 00_gather_data.sh
@@ -115,25 +125,31 @@ genome_analyses/
 │   ├── 03_mapping.sh
 │   ├── 04_annotation.sh
 │   ├── 05_gene_expression.sh
-│   └── 06_transposable_elements.sh
+│   └── 06_transposable_element_expression.sh
+│
 └── data/
     ├── 01_preprocessing/
     │   ├── illumina_DNA_trimmed/
     │   └── illumina_RNA_trimmed/
+    │
     ├── 02_genome_assembly/
     │   ├── long_reads_assembly/
     │   └── polished_genome_assembly/
+    │
     ├── 03_mapping/
     │   └── RNA_mapping/
+    │
     ├── 04_annotation/
     │   ├── structural_annotation/
-    │   └── functional_settings/
+    │   └── functional_annotation/
+    │
     ├── 05_gene_expression/
     │   └── HTSeq_counts/
-    └── 06_transposable_elements/
-        ├── repeat_library/
-        ├── repeatmasker_annotation/
-        └── TE_density_results/
+    │
+    └── 06_transposable_element_expression/
+        ├── repeat_annotation/
+        ├── TE_counts/
+        └── TE_differential_expression/
 
 ```
 
