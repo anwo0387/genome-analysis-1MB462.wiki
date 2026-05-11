@@ -58,11 +58,11 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 | ✅ | Illumina DNA read mapping | BWA | \<2 h | . |
 | ✅ | Assembly polishing | Pilon | ~12 h | ✅ **21 April** |
 | ✅ | Assembly quality assessment (structure) | QUAST | \<1 h | . |
-| 🕥 | 🧪 Assembly quality assessment (base-level accuracy) | Merqury | ~2–3 h | . |
+| ✅ | 🧪 Assembly quality assessment (base-level accuracy) | Merqury | ~2–3 h | . |
 | ✅ | RNA-seq read mapping | STAR | \<1 h | ✅ **5 May** *(achieved 29 Apr)* 🔥 |
-| 🕥 | Structural genome annotation | BRAKER3 | \<1 h (annotation step) | . |
-| 🔳 | Structural annotation quality assessment | BUSCO | \<1 h | . |
-| 🔳 | Functional annotation | eggNOG-mapper | ~2 h | . |
+| ✅ | Structural genome annotation | BRAKER3 | \<1 h (annotation step) | . |
+| ✅ | Structural annotation quality assessment | BUSCO | \<1 h | . |
+| 🕥 | Functional annotation | eggNOG-mapper | ~2 h | . |
 | 🔳 | Read counting | HTSeq | ~12 h | 🔳 . |
 | 🔳 | Differential gene expression | DESeq2 | \<1 h | 🔳 **11 May** |
 | 🔳 | 🧪 Transposable element identification | RepeatModeler | ~3–4 h (Chr03) | . |
