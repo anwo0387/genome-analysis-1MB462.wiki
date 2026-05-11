@@ -30,11 +30,11 @@
 | Step | Task <img width=200/> | Status | Notes <img width=160/> |
 |------|------|--------|-------|
 | 4A | RNA-seq mapping | ✅ Complete | STAR failed, switched to HISAT2 |
-| 5A | BRAKER3 structural annotation | ⏳ Planned | |
-| 5B | BUSCO assembly completeness | ❌ Blocked | |
-| 6A | EggNOG functionnal annotation | ❌ Blocked | |
-| 7A | HTSeq Read counts | ❌ Blocked | |
-| 7B | DESeq2 Diff. expression analysis | ❌ Blocked | |
+| 5A | BRAKER3 structural annotation | ✅ Complete | |
+| 5B | BUSCO assembly completeness | ✅ Complete | |
+| 6A | EggNOG functionnal annotation | 🔄 In Progress | |
+| 7A | HTSeq Read counts | ⏳ Planned  | |
+| 7B | DESeq2 Diff. expression analysis | ⏳ Planned  | |
 
 ---
 
