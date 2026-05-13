@@ -24,14 +24,14 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 
 #### Read Mapping and Genome Annotation
 
--   **Illumina RNA‑seq reads** are mapped to the polished genome assembly using **STAR**.
+-   **Illumina RNA‑seq reads** are mapped to the polished genome assembly using **HISAT2**.
 -   **Structural annotation** of the genome is performed based on RNA‑seq evidence, enabling the identification of gene models, using **BRAKER3**.
 -   **Assembly completeness** is assessed using **BUSCO**, by searching for conserved single‑copy orthologs.
 -   **Functional annotation** is performed using **EggNOG-mapper**, assigning putative functions to predicted genes based on orthology.
 
 #### Gene Expression Analysis
 
--   **Read counting** for annotated protein‑coding genes is performed using **HTSeq**.
+-   **Read counting** for annotated protein‑coding genes is performed using **featureCounts**.
 -   **Differential gene expression analysis** is conducted using **DESeq2**, allowing the identification of genes with significant expression differences between conditions.
 
 ### Extra Analysis : Transposable elements
@@ -58,13 +58,13 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 | ✅ | Illumina DNA read mapping | BWA | \<2 h | . |
 | ✅ | Assembly polishing | Pilon | ~12 h | ✅ **21 April** |
 | ✅ | Assembly quality assessment (structure) | QUAST | \<1 h | . |
-| ✅ | 🧪 Assembly quality assessment (base-level accuracy) | Merqury | ~2–3 h | . |
+| 🕥 | 🧪 Assembly quality assessment (base-level accuracy) | Merqury | ~2–3 h | . |
 | ✅ | RNA-seq read mapping | STAR | \<1 h | ✅ **5 May** *(achieved 29 Apr)* 🔥 |
 | ✅ | Structural genome annotation | BRAKER3 | \<1 h (annotation step) | . |
 | ✅ | Structural annotation quality assessment | BUSCO | \<1 h | . |
-| 🕥 | Functional annotation | eggNOG-mapper | ~2 h | . |
-| 🔳 | Read counting | HTSeq | ~12 h | 🔳 . |
-| 🔳 | Differential gene expression | DESeq2 | \<1 h | 🔳 **11 May** |
+| ✅ | Functional annotation | eggNOG-mapper | ~2 h | . |
+| ✅ | Read counting | HTSeq | ~12 h | ✅ . |
+| ✅ | Differential gene expression | DESeq2 | \<1 h | ✅ **11 May** |
 | 🔳 | 🧪 Transposable element identification | RepeatModeler | ~3–4 h (Chr03) | . |
 | 🔳 | 🧪 TE read counting | featureCounts | \<1 h | . |
 | 🔳 | 🧪 Differential TE expression analysis | DESeq2 | \<1 h | 🔳 **15 May** |
