@@ -30,11 +30,11 @@
 | Step | Task <img width=200/> | Status | Notes <img width=160/> |
 |------|------|--------|-------|
 | 4A | RNA-seq mapping | ✅ Complete | STAR failed, switched to HISAT2 |
-| 5A | BRAKER3 structural annotation | ✅ Complete | |
+| 5A | BRAKER3 structural annotation | ✅ Complete | done on controls reads as 1 sample |
 | 5B | BUSCO assembly completeness | ✅ Complete | |
 | 6A | EggNOG functionnal annotation | ✅ Complete | |
-| 7A | featureCounts for read mapping and count | ⏳ Planned  | |
-| 7B | DESeq2 Diff. expression analysis | ⏳ Planned  | |
+| 7A | featureCounts for read mapping and count | ✅ Complete  | |
+| 7B | DESeq2 Diff. expression analysis | ✅ Complete  | |
 
 ---
 
@@ -44,7 +44,7 @@
 
 | Step | Task <img width=200/> | Status | Notes <img width=160/> |
 |------|------|--------|-------|
-| 8A | MERKURY evaluation | 📀 Not Started |  |
+| 8A | MERKURY evaluation | 🔄 In Progress |  |
 | 9A | RepeatModeler TE identification | 📀 Not Started |  |
 | 9B | RepeatMasker TE annotation | ❌ Blocked |  |  
 | 10A | DESeq2 Diff. TE expression analysis | ❌ Blocked |  |
