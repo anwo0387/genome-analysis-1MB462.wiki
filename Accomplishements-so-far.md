@@ -32,8 +32,8 @@
 | 4A | RNA-seq mapping | ✅ Complete | STAR failed, switched to HISAT2 |
 | 5A | BRAKER3 structural annotation | ✅ Complete | |
 | 5B | BUSCO assembly completeness | ✅ Complete | |
-| 6A | EggNOG functionnal annotation | 🔄 In Progress | |
-| 7A | HTSeq Read counts | ⏳ Planned  | |
+| 6A | EggNOG functionnal annotation | ✅ Complete | |
+| 7A | featureCounts for read mapping and count | ⏳ Planned  | |
 | 7B | DESeq2 Diff. expression analysis | ⏳ Planned  | |
 
 ---
