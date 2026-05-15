@@ -3,7 +3,7 @@
 ## Description of the project
 This project aims to reproduce and extend selected analyses from Zhou et al. (2023) using their publicly available raw data, with the objective of re‑evaluating the authors’ biological conclusions. Specifically, we will perform a de novo assembly of chromosome 3 of _Niphotrichum japonicum_ and analyze gene expression patterns across a gradient of heat‑stress conditions.
 
-> EDIT 04MAY: In addition to the core analysis, supplementary assessments will be performed to further characterize assembly quality and genome organization. The assembly quality will be additionnally assessed using  and we will look at the content of the transposon elements of chromosome 3 of _Niphotrichum japonicum_.
+In addition to the core analysis, supplementary assessments will be performed to further characterize assembly quality and genome organization. The assembly quality will be additionnally assessed using Merqury and we will look at the content of the transposon elements of chromosome 3.
 
 ## Goals
 Using the source data provided by Zhou et al. (2023) — including Illumina DNA and RNA‑seq reads as well as Nanopore long reads — the goal of this project is to gain practical experience with bioinformatics tools commonly used for genome assembly and gene expression analysis. The workflow will cover the entire analysis pipeline, from raw data preprocessing to genome assembly, read mapping, structural and functional annotation, and differential gene expression analysis. Through this process, we will encounter realistic challenges typical of real‑world bioinformatics projects and develop the skills needed to address them in future academic and research settings.
@@ -20,7 +20,7 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 -   **Illumina DNA reads**, previously trimmed during preprocessing, are mapped to the draft assembly using **BWA** to identify sequencing errors.
 -   **Assembly polishing** is carried out with **Pilon**, using the mapped Illumina reads to improve base‑level accuracy.
 -   The quality of the polished assembly is evaluated using **QUAST**, providing assembly statistics such as contiguity and length distribution. 
-> EDIT 04MAY: Addittional base-level assembly accuracy will be evaluated using **Merqury**, providing k-mers based metrics of the assembly quality.
+- **Extra analysis #1:** Addittional base-level assembly accuracy will be evaluated using **Merqury**, providing k-mers based metrics of the assembly quality.
 
 #### Read Mapping and Genome Annotation
 
@@ -35,19 +35,16 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 -   **Differential gene expression analysis** is conducted using **DESeq2**, allowing the identification of genes with significant expression differences between conditions.
 
 ### Extra Analysis : Transposable elements
-> EDIT 04MAY: Introduction of extra analysis
-> EDIT 05MAY: Change of extra analysis: TE differential expression instead of Spatial relationship between genes and transposable elements.
+
 - **De novo identification and annotation of repetitive elements** on Chr03 are performed using **RepeatModeler** to generate a custom repeat library, followed by **RepeatMasker** to annotate and soft‑mask repetitive regions in the assembly.
 - **Transposable element composition of Chr03** is summarised based on the the contribution of different transposable element classes to chromosome 3 using **RepeatMasker** annotation from the de novo identificiation step. These results are then compared qualitatively with genome‑wide repeat proportions reported by Zhou et al. (2023).
 - **Differential transposable elements expression** is conducted using **DESeq2**, to identify TE with significant expression differences between conditions.
 
 ## Pipeline
 
-![project pipeline](https://github.com/anwo0387/genome-analysis-1MB462/blob/week1/Project%20Plan02.drawio.png)
+![project pipeline](https://github.com/anwo0387/genome-analysis-1MB462/blob/main/Project%20Plan03.drawio.svg)
 
 ## Timeframe
-> EDIT 04MAY: Introduction of extra analysis
-> EDIT 05MAY: Change of extra analysis: TE differential expression instead of Spatial relationship between genes and transposable elements.
 
 | ✅ Done | Analysis | Software | Estimated Time | Time Checkpoint |
 |-------|---------|---------|---------------|----------------|
@@ -59,7 +56,7 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 | ✅ | Assembly polishing | Pilon | ~12 h | ✅ **21 April** |
 | ✅ | Assembly quality assessment (structure) | QUAST | \<1 h | . |
 | 🕥 | 🧪 Assembly quality assessment (base-level accuracy) | Merqury | ~2–3 h | . |
-| ✅ | RNA-seq read mapping | STAR | \<1 h | ✅ **5 May** *(achieved 29 Apr)* 🔥 |
+| ✅ | RNA-seq read mapping | STAR | \<1 h | ✅ **5 May** |
 | ✅ | Structural genome annotation | BRAKER3 | \<1 h (annotation step) | . |
 | ✅ | Structural annotation quality assessment | BUSCO | \<1 h | . |
 | ✅ | Functional annotation | eggNOG-mapper | ~2 h | . |
@@ -68,7 +65,6 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 | 🔳 | 🧪 Transposable element identification | RepeatModeler | ~3–4 h (Chr03) | . |
 | 🔳 | 🧪 TE read counting | featureCounts | \<1 h | . |
 | 🔳 | 🧪 Differential TE expression analysis | DESeq2 | \<1 h | 🔳 **15 May** |
-
 
 🧪 extra analyses
 
@@ -79,8 +75,6 @@ A total of 64 GB of disk space is available for this project. To use this spac
 Large intermediate files generated during the analysis are removed once they are no longer needed and after results have been validated. To further reduce storage usage, large files such as FASTQ, SAM, and BAM files are stored in compressed format. Files are decompressed on the fly during processing, whenever supported by the software, to minimize disk usage while maintaining reproducibility.
 
 ### Directories Structure
-> EDIT 04MAY: Introduction of extra analysis
-> EDIT 05MAY: Change of extra analysis: TE differential expression instead of Spatial relationship between genes and transposable elements.
 
 ```
 genome_analyses/
@@ -154,5 +148,6 @@ genome_analyses/
 ```
 
 ## Disclosure on use of AI tools
-DeepL LLM was used to provide grammar and style revisions
-Copilot and Uppmax Doc AI used to write and optimise slurm jobs
+DeepL LLM was used to provide grammar and style revisions of documentation on Github.
+
+Copilot and Uppmax Doc AI were used to write and optimise slurm jobs and solve code bugs.
