@@ -3,7 +3,7 @@
 ## Data Preprocessing ##
 
 ### Reads Quality Control ###
-### Reads Quality Control ###
+### Reads Trimming ###
 ----
 ## Genome Assembly ##
 ### de novo Assembly ###
