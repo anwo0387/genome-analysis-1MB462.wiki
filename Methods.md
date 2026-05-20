@@ -80,7 +80,7 @@ The final output consists of assembled contigs representing the moss' chromosome
 **Module(s) version:**`canu` and `SAMtools/1.22.1-GCC-13.3.0`<br> 
 **Relevant parameters:**
 - `genomeSize=16m` : estimated genome size (16 Mb)
-- `-nanopore : specifies Nanopore read input
+- `-nanopore` : specifies Nanopore read input
 - `maxThreads=2` : maximum number of threads used across stages
 - `corThreads=2` : threads for correction
 - `oeaThreads=2` : threads for overlap detection
@@ -97,23 +97,21 @@ Key output files
 └── canu_njaponicum_chr3.report : assembly summary statistics
 ```
 ### Mapping of Illumina reads ###
-Illumina DNA reads, previously trimmed during preprocessing, are mapped to the draft assembly using BWA to identify sequencing errors.
-
-< incomplete section :o >
+Short Illumina DNA reads (untrimmed) were mapped to the draft _Canu_ chromosome 3 assembly using **BWA**. The aim of this step was to identify sequencing error (mismatches, indels) and to correct them, improving the quality of the chr3 assembly.<br>
 
 #### Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
-**Module(s) version:**<br> 
-**Relevant parameters:**<br>
-**Input file(s):** <br>
+**Module(s) version:** `BWA/0.7.19-GCCcore-13.3.0`, `SAMtools/1.22.1-GCC-13.3.0`<br> 
+**Relevant parameters:** none<br>
+**Input file(s):* 
+- Assembly (Nanopore, Canu); `REF=${WORKDIR}/canu/canu_njaponicum_chr3.contigs.fasta`
+- Untrimmed Illummina Reads; `READS_DIR=/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R1.fastq.gz`, `chr3_illumina_R1.fastq.gz`<br>
 **Output file(s):**
 ```
-~/genome-analysis-1MB462/canu/
-├──
-└── 
+~/genome-analysis-1MB462/bwa/
+├── chr3.sorted.bam : sorted BAM files with aligned reads
+└── chr3.sorted.bam.bai : BAM index file
 ```
-
-
 ### Assembly polishing ###
 Assembly polishing is carried out with Pilon, using the mapped Illumina reads to improve base‑level accuracy.
 < incomplete section :o >
