@@ -70,12 +70,12 @@ A quality control was performed on trimmed Illumina DNA reads was done again pos
 ----
 ## B. Genome Assembly ## 
 
-### de novo Assembly ###
+### 1. de novo Assembly ###
 De novo genome assembly of chromosome 3 was performed using the assembler **Canu** and nanopore long reads for which Canu was specifically developped.<br>
 Prior to assembly, reads were processed; sequencing errors were corrected, low quality regions trimmed as part of Canu module. <br>
 The final output consists of assembled contigs representing the moss' chromosome 3, intermediate files for reads correction and trimming, and assembly statistics.
 
-#### Configurations ####
+#### 1.i. Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:**`canu` and `SAMtools/1.22.1-GCC-13.3.0`<br> 
 **Relevant parameters:**
@@ -97,15 +97,16 @@ Key output files
 └── canu_njaponicum_chr3.report : assembly summary statistics
 ```
 ### Mapping of Illumina reads ###
-Short Illumina DNA reads (untrimmed) were mapped to the draft _Canu_ chromosome 3 assembly using **BWA**. The aim of this step was to identify sequencing error (mismatches, indels) and to correct them, improving the quality of the chr3 assembly.<br>
+Short, high-quality Illumina DNA reads (untrimmed) were aligned to the draft _Canu-assembled_ chromosome 3 using **BWA**. This step aimed to detect and correct sequencing errors, such as mismatches and small insertions or deletions (indels), thereby improving the overall accuracy of the chr3 assembly.
 
 #### Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:** `BWA/0.7.19-GCCcore-13.3.0`, `SAMtools/1.22.1-GCC-13.3.0`<br> 
-**Relevant parameters:** none<br>
-**Input file(s):* 
+**Relevant parameters:** NA - default parameters<br>
+**Input file(s):**
 - Assembly (Nanopore, Canu); `REF=${WORKDIR}/canu/canu_njaponicum_chr3.contigs.fasta`
 - Untrimmed Illummina Reads; `READS_DIR=/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R1.fastq.gz`, `chr3_illumina_R1.fastq.gz`<br>
+
 **Output file(s):**
 ```
 ~/genome-analysis-1MB462/bwa/
@@ -113,16 +114,23 @@ Short Illumina DNA reads (untrimmed) were mapped to the draft _Canu_ chromosome 
 └── chr3.sorted.bam.bai : BAM index file
 ```
 ### Assembly polishing ###
-Assembly polishing is carried out with Pilon, using the mapped Illumina reads to improve base‑level accuracy.
-< incomplete section :o >
+The polishing of the _BWA_ assembly was carried out with **Pilon**, using the Illumina reads mapped with BAM to improve base‑level accuracy of chr3 assembly. This step resulted in the generation of an updated chr3 assembly with improved base-call and base accuracy (along with detected variants and a summary of changes).
 
 #### Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
-**Module version:** <br>
-**Input files:**<br>
-**Output files:**<br>
-**Relevant parameters:**<br>
+**Module version:** `Pilon/1.24-Java-17`,`SAMtools/1.22-GCC-13.3.0`<br>
+**Relevant parameters:** NA - default parameters<br><br>
+**Input files:** 
+- Reference: `~/genome-analysis-1MB462/canu/canu_njaponicum_chr3.contigs.fasta`
+- BAM: `~/genome-analysis-1MB462/bwa/chr3.sorted.bam`
 
+**Output files:**
+```
+~/genome-analysis-1MB462/pilon/
+├── chr3_pilon_round1.fasta : Polished assembly
+├── chr3_pilon_round1.vcf: Detected variants
+└── chr3_pilon_round1.changes: Summary of all corrections made
+```
 
 ### Assembly QC with QUAST ###
 The quality of the polished assembly is evaluated using QUAST, providing assembly statistics such as contiguity and length distribution.
