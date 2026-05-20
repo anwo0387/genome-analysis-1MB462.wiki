@@ -9,10 +9,10 @@ An aggregated overview of quality metrics across all samples was generated with 
 #### 1.i. CONFIGURATIONS ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:** `FastQC/0.12.1-Java-17`, `MultiQC/1.28-foss-2024a`<br>
-**Input files:** Illumina DNA reads source files from project raw data directory,  
+**Input file(s):** Illumina DNA reads source files from project raw data directory,  
 `/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R*.fastq.gz`<br>
 **Relevant parameters:**  FastQC: `--threads 2` for parallel processing using 2 cores<br>
-**Output files:**  
+**Output file(s):**  
 Individual FastQC reports: 
 ```
 ~/genome-analysis-1MB462/fastqc/
@@ -26,9 +26,9 @@ Aggregated MultiQC report:
 ```
 
 #### 1.ii. RNA READS SPECIFIC CONFIGURATIONS ####
-**Input files:** raw Illumina RNA reads from the project source data directory,<br>
+Same paramaters as the DNA reads, only the input files changed (the output files structure remained the same).
+**Input file(s):** raw Illumina RNA reads from the project source data directory,<br>
 `/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/*_f*.fq.gz`<br>
-**Output files:** _(same file structure as for DNA reads)_
 
 ### 2. Reads Trimming ###
 After the initial quality assessment using **FastQC**, **Trimmomatic** was ran on the raw Illumina reads in order to remove adapter, trim low-quality regions in reads and crop the end and starts regions of reads whenever the quality was low.
@@ -37,7 +37,7 @@ Paired-end reads were processed simultaneously to preserve the alignment informa
 
 #### 2.i Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)  
-**Module used:** Trimmomatic/0.39-Java-17  
+**Module(s) used:** Trimmomatic/0.39-Java-17  
 **Relevant parameters:**
 - `PE`: paired-end mode
 - `-threads 4` : parallel processing with 4 CPU cores
@@ -47,8 +47,8 @@ Paired-end reads were processed simultaneously to preserve the alignment informa
 - `SLIDINGWINDOW:4:15` : trims when average quality in 4-base window is < 15
 - `MINLEN:36` : discards reads shorter than 36 bp after trimming  
 
-**Input files:** raw Illumina RNA reads from the project source data directory,<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R1.fastq.gz`, `/chr3_illumina_R2.fastq.gz`  
-**Output files:** trimmed Illumina DNA reads (both paired and unpaired) ready to be used in the subsequent analysis.
+**Input file(s):** raw Illumina RNA reads from the project source data directory,<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R1.fastq.gz`, `/chr3_illumina_R2.fastq.gz`  
+**Output file(s):** trimmed Illumina DNA reads (both paired and unpaired) ready to be used in the subsequent analysis.
 ```
 ~/genome-analysis-1MB462/trimmed/
 ├── R1_paired.fastq.gz
@@ -58,39 +58,73 @@ Paired-end reads were processed simultaneously to preserve the alignment informa
 ```
 
 > [!NOTE]
-> The Illumina DNA reads were first to go through the quality control, trimming and the quality re-assessment post-trimming. The quality was initially very high () and did not improve dramatically after trimming (more information in the results section). <br>
+> The Illumina DNA reads were first to go through the quality control, trimming and the quality re-assessment post-trimming. The overall quality was initially high and did not improve dramatically after trimming (). More information in the results section. <br>
 >RNA reads having a similar starting quality, it was decided to not trimmed them and use the raw Illumina reads for the subsequent analysis.
 
 ### 3. Post-Trimming Quality Control ###
 A quality control was performed on trimmed Illumina DNA reads was done again post trimming with the same settings as initially. Only the input files changed (the output files architecture stayed the same).
 
 #### 3.i Configurations ####
-**Input files:**<br> trimmed Illumina DNA reads (both paired and unpaired) `~/genome-analysis-1MB462/trimmed/*_f*.fq.gz`<br>`
+**Input file(s):**<br> trimmed Illumina DNA reads (both paired and unpaired) `~/genome-analysis-1MB462/trimmed/*_f*.fq.gz`
 
 ----
 ## B. Genome Assembly ## 
 
 ### de novo Assembly ###
-De novo genome assembly of chromosome 3 is performed using Nanopore long reads and the assembler Canu, producing an initial draft assembly.
-
-< incomplete section :o >
+De novo genome assembly of chromosome 3 was performed using the assembler **Canu** and nanopore long reads for which Canu was specifically developped.<br>
+Prior to assembly, reads were processed; sequencing errors were corrected, low quality regions trimmed as part of Canu module. <br>
+The final output consists of assembled contigs representing the moss' chromosome 3, intermediate files for reads correction and trimming, and assembly statistics.
 
 #### Configurations ####
-**Software environment:**<br>
-**Module version:** <br>
-**Input files:**<br>
-**Output files:**<br>
-**Relevant parameters:**<br>
+**Software environment:** UPPMAX (Pelle cluster)<br>
+**Module(s) version:**`canu` and `SAMtools/1.22.1-GCC-13.3.0`<br> 
+**Relevant parameters:**
+- `genomeSize=16m` : estimated genome size (16 Mb)
+- `-nanopore : specifies Nanopore read input
+- `maxThreads=2` : maximum number of threads used across stages
+- `corThreads=2` : threads for correction
+- `oeaThreads=2` : threads for overlap detection
+- `cnsThreads=2` : threads for consensus generation
 
+**Input file(s):** Nanopore reads from the project source data directory,<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_clean_nanopore.fq.gz`<br>
+**Output file(s):**<br>
+Key output files
+```
+~/genome-analysis-1MB462/canu/
+├── canu_njaponicum_chr3.contigs.fasta : final assembled contigs (used in subsequent analyses)
+├── canu_njaponicum_chr3.correctedReads.fasta.gz : error-corrected reads
+├── canu_njaponicum_chr3.trimmedReads.fasta.gz : trimmed reads used for assembly
+└── canu_njaponicum_chr3.report : assembly summary statistics
+```
 ### Mapping of Illumina reads ###
 Illumina DNA reads, previously trimmed during preprocessing, are mapped to the draft assembly using BWA to identify sequencing errors.
 
 < incomplete section :o >
 
+#### Configurations ####
+**Software environment:** UPPMAX (Pelle cluster)<br>
+**Module(s) version:**<br> 
+**Relevant parameters:**<br>
+**Input file(s):** <br>
+**Output file(s):**
+```
+~/genome-analysis-1MB462/canu/
+├──
+└── 
+```
+
+
 ### Assembly polishing ###
 Assembly polishing is carried out with Pilon, using the mapped Illumina reads to improve base‑level accuracy.
-
 < incomplete section :o >
+
+#### Configurations ####
+**Software environment:** UPPMAX (Pelle cluster)<br>
+**Module version:** <br>
+**Input files:**<br>
+**Output files:**<br>
+**Relevant parameters:**<br>
+
 
 ### Assembly QC with QUAST ###
 The quality of the polished assembly is evaluated using QUAST, providing assembly statistics such as contiguity and length distribution.
