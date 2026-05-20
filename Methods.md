@@ -3,12 +3,43 @@
 ## Data Preprocessing ##
 
 ### Reads Quality Control ###
-Quality control and trimming of Illumina DNA and RNA reads is performed using FastQC for initial quality assessment, followed by Trimmomatic to remove adapter sequences and low-quality bases. Post‑trimming quality control is conducted to ensure sufficient read quality for downstream analyses. 
+Quality control of the Illumina DNA and RNA reads was performed using **FastQC** to detect potential issues in downstream analyses. It evaluates read-level sequencing quality, including base quality scores, GC content, and sequence duplication levels. <br>
+An aggregated overview of quality metrics across all samples was generated with **MultiQC** for both RNA and DNA reads.
 
-< incomplete section :o >
+#### CONFIGURATIONS ####
+**Software environment:** UPPMAX (Pelle cluster)<br>
+**Module(s) version:** `FastQC/0.12.1-Java-17`, `MultiQC/1.28-foss-2024a`<br>
+**Input files:** Illumina DNA reads source files from project raw data directory,  
+`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R*.fastq.gz`<br>
+**Output files:**  
+Individual FastQC reports: 
+```
+~/genome-analysis-1MB462/fastqc/
+├── *.html
+└── *.zip
+```
+Aggregated MultiQC report: 
+```
+~/genome-analysis-1MB462/multiqc/
+└── multiqc_report.html
+```
+**Relevant parameters:**  FastQC: `--threads 2` for parallel processing using 2 cores 
+
+#### RNA READS SPECIFIC CONFIGURATIONS ####
+**Input files:** Illumina RNA reads source files from project raw data directory,<br>
+`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/*_f*.fq.gz`<br>
+**Output files:** _(same file structure as for DNA reads)_
 
 ### Reads Trimming ###
 < incomplete section :o >
+#### Configurations ####
+**Software:**
+**Module version:** 
+**Input files:**
+**Output files:**
+**Parameter selection:**
+
+### Post-Trimming Quality Control ###
 
 ----
 ## Genome Assembly ##
