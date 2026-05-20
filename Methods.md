@@ -96,10 +96,10 @@ Key output files
 ├── canu_njaponicum_chr3.trimmedReads.fasta.gz : trimmed reads used for assembly
 └── canu_njaponicum_chr3.report : assembly summary statistics
 ```
-### Mapping of Illumina reads ###
+### 2. Mapping of Illumina reads ###
 Short, high-quality Illumina DNA reads (untrimmed) were aligned to the draft _Canu-assembled_ chromosome 3 using **BWA**. This step aimed to detect and correct sequencing errors, such as mismatches and small insertions or deletions (indels), thereby improving the overall accuracy of the chr3 assembly.
 
-#### Configurations ####
+#### 2.i. Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:** `BWA/0.7.19-GCCcore-13.3.0`, `SAMtools/1.22.1-GCC-13.3.0`<br> 
 **Relevant parameters:** NA - default parameters<br>
@@ -113,13 +113,13 @@ Short, high-quality Illumina DNA reads (untrimmed) were aligned to the draft _Ca
 ├── chr3.sorted.bam : sorted BAM files with aligned reads
 └── chr3.sorted.bam.bai : BAM index file
 ```
-### Assembly polishing ###
+### 3. Assembly polishing ###
 The polishing of the _BWA_ assembly was carried out with **Pilon**, using the Illumina reads mapped with BAM to improve base‑level accuracy of chr3 assembly. This step resulted in the generation of an updated chr3 assembly with improved base-call and base accuracy (along with detected variants and a summary of changes).
 
-#### Configurations ####
+#### 3.i. Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `Pilon/1.24-Java-17`,`SAMtools/1.22-GCC-13.3.0`<br>
-**Relevant parameters:** NA - default parameters<br><br>
+**Relevant parameters:** NA - default parameters<br>
 **Input files:** 
 - Reference: `~/genome-analysis-1MB462/canu/canu_njaponicum_chr3.contigs.fasta`
 - BAM: `~/genome-analysis-1MB462/bwa/chr3.sorted.bam`
@@ -132,16 +132,29 @@ The polishing of the _BWA_ assembly was carried out with **Pilon**, using the Il
 └── chr3_pilon_round1.changes: Summary of all corrections made
 ```
 
-### Assembly QC with QUAST ###
-The quality of the polished assembly is evaluated using QUAST, providing assembly statistics such as contiguity and length distribution.
+### 4. Assembly QC with QUAST ###
+The quality of the polished assembly was evaluated using **QUAST**. The polished assembly was compared to the _Canu_ assembly to assess if the processing after Canu improved the quality and completeness of the assembly. Multiple statistics were generated to support this; contig length, GC content, N50,...
 
-< incomplete section :o >
+#### 4.i Configurations ####
+**Software environment:** UPPMAX (Pelle cluster)<br>
+**Module version:** `QUAST/5.3.0-gfbf-2024a`<br>
+**Relevant parameters:** NA - default parameters<br>
+**Input files:** 
+- _Canu_ Assembly: `~/genome-analysis-1MB462/canu/canu_njaponicum_chr3.contigs.fasta`
+- _Pilon_ Assembly: `~/genome-analysis-1MB462/pilon/chr3_pilon_round1.fasta`
+
+**Output files:**
+```
+~/genome-analysis-1MB462/quast/
+├── report.html: Interactive summary report
+├── report.txt: Text summary of assembly metrics
+├── report.tsv: Tabular summary of metrics
+├── contigs_reports/: Per-contig statistics
+└── icarus.html: Visualization of assembly structure
+```
 
 ### Assembly QC with Merqury ###
 **Extra analysis #1**: Addittional base-level assembly accuracy will be evaluated using Merqury, providing k-mers based metrics of the assembly quality.
-
-< incomplete section :o >
-
 ----
 ## Mapping and Genome Annotation ##
 ### Mapping of RNA reads ###
