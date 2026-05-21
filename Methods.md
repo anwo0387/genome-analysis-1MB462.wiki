@@ -259,7 +259,7 @@ Resulting of this was a gene-level read count matrix allowing to quantify the nu
 - `-B`: both reads in a pair must be properly aligned
 - `-C`: chimeric fragments are excluded
 - `-t exon`: count reads overlapping exons
-- `-g gene_id`: group counts by gene ID <br>
+- `-g gene_id`: group counts by gene ID
 
 **Input files:** 
 - Gene annotation (from BRAKER3): `~/genome-analysis-1MB462/braker3/Njaponicum/braker.gtf`
@@ -268,18 +268,27 @@ Resulting of this was a gene-level read count matrix allowing to quantify the nu
 **Output files:** Gene level read counts, i.e., an expression matrix: `~/genome-analysis-1MB462/counts/counts.txt`
 
 ### Differential Gene Expression ###
-Differential gene expression analysis is conducted using DESeq2, allowing the identification of genes with significant expression differences between conditions.
+Differential gene expression analysis is conducted using **DESeq2**, allowing the identification of genes with significant expression differences between experimental conditions (_control_ and _heat_).<br>
+The DESeq() function was applied to the gene expression matrix to normalise the read counts, estimate variability, and statistically test what genes (if any) were expressed differently between conditions. <br>
+For each gene the average expression level, magnitude of change in expression (expressed as log 2 fold change), the raw p-value, and p-value adjusted for multitesting were calculated. 
 
-< incomplete section :o >
 #### 1.i Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
-**Module version:** ``<br>
-**Relevant parameters:** <br>
+**Module version:** `DESeq2` R package (R code)<br>
+**Relevant parameters:**
+- condition `levels`: `control` (reference), `heat`
+- `design`: `~ condition`
+- reads with <10 counts were removed
+
 **Input files:** 
+- `counts_file`: `~/genome-analysis-1MB462/counts/counts.txt`, read count matrix, output from **featureCounts**
+- `sample_file`: `~/genome-analysis-1MB462/counts/sample_table.txt`, metadata file describing how samples are grouped by condition
+
+**Output files:** Differential expression result (.csv) and DESeq2 dataset object (.rds)
 ```
-```
-**Output files:**
-```
+~/genome-analysis-1MB462/counts/
+├── deseq2_results.csv
+└──  deseq2_dds.rds
 ```
 
 ----
