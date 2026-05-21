@@ -6,7 +6,7 @@
 Quality control of the Illumina DNA and RNA reads was performed using **FastQC** to detect potential issues in downstream analyses. It evaluates read-level sequencing quality, including base quality scores, GC content, and sequence duplication levels.<br>
 An aggregated overview of quality metrics across all samples was generated with **MultiQC** for both RNA and DNA reads.
 
-#### 1.i. CONFIGURATIONS ####
+#### 1.i. Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:** `FastQC/0.12.1-Java-17`, `MultiQC/1.28-foss-2024a`<br>
 **Input file(s):** Illumina DNA reads source files from project raw data directory,  
@@ -26,7 +26,7 @@ Aggregated MultiQC report:
 └── multiqc_report.html
 ```
 
-#### 1.ii. RNA READS SPECIFIC CONFIGURATIONS ####
+#### 1.ii. RNA reads specific configurations ####
 Same paramaters as the DNA reads, only the input files changed (the output files structure remained the same).
 **Input file(s):** raw Illumina RNA reads from the project source data directory,<br>
 `/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/*_f*.fq.gz`<br>
