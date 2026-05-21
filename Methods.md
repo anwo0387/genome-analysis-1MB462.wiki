@@ -156,10 +156,6 @@ The quality of the polished assembly was evaluated using **QUAST**. The polished
 └── icarus.html: Visualization of assembly structure
 ```
 
-### Assembly QC with Merqury ###
-**Extra analysis #1**: <br>
-Addittional base-level assembly accuracy will be evaluated using Merqury, providing k-mers based metrics of the assembly quality.
-
 ----
 ## C. Mapping and Genome Annotation ##
 ### 1. Mapping of RNA reads ###
@@ -214,9 +210,7 @@ The structural annotation is divided into 3 steps (and three slurm jobs):
 #### 2.i Configurations - RepeatModeler ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `RepeatModeler/2.0.7`<br>
-**Relevant parameters:** <br>
-- MINLEN: 50000, minimum length of contigs
-
+**Relevant parameters:** `MINLEN = 50000`, minimum length of contigs<br>
 (_default parameters were otherwise used_)<br>
 **Input files:** 
 - Polished chromosome 3 assembly, `~/genome-analysis-1MB462/pilon/chr3_pilon_round1.fasta`
@@ -261,9 +255,9 @@ cp -r /opt/Augustus/config/. /gorilla/home/USER/bin/augustus_config/
 ```
 
 **Relevant parameters:**
-- `export AUGUSTUS_CONFIG_PATH=/home/anwo0387/genome-analysis-1MB462/bin/augustus_config`
-- `--genome:` soft-masked genome assembly
-- `--bam:` merged RNA‑seq alignments (HISAT2) used as transcriptional evidence
+- `export AUGUSTUS_CONFIG_PATH=/home/anwo0387/genome-analysis-1MB462/bin/augustus_config` to be used along with **Singularity**
+- `--genome`: soft-masked genome assembly
+- `--bam`: merged RNA‑seq alignments (HISAT2) used as transcriptional evidence
 - `--prot_seq`: protein sequences used as homology evidence (_P. patens_)
 - `--softmasking`: ensures repeats are ignored during prediction
 - `--species=Niphotrichum_japonicum`: specifies training species name
@@ -312,10 +306,10 @@ BUSCO analysis was done usings the *embryophyta_odb10* lineage dataset, which co
 #### 1.i Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `BUSCO/5.8.2`<br>
-**Relevant parameters:** `-l` = `LINEAGE=embryophyta_odb10`, `-m = protein` to evaluate the predicted protein sequences <br>
+**Relevant parameters:** `-l` = `LINEAGE = embryophyta_odb10`, `-m = protein` to evaluate the predicted protein sequences <br>
 (_default parameters were otherwise used_)<br>
 **Input files:** predicted protein sequences by BRAKER3 `~/genome-analysis-1MB462//braker3/Njaponicum/Augustus/augustus.hints.aa`<br>
-**Output files: ** summary and detailed completeness scores<br>
+**Output files:** summary and detailed completeness scores<br>
 ```
 ~/genome-analysis-1MB462/busco/braker3_chr3/
 ├── short_summary.txt         # Summary of completeness scores
@@ -340,6 +334,7 @@ Resulting of this was a gene-level read count matrix allowing to quantify the nu
 - `-t exon`: count reads overlapping exons
 - `-g gene_id`: group counts by gene ID
 
+(_default parameters were otherwise used_)<br>
 **Input files:** 
 - Gene annotation (from BRAKER3): `~/genome-analysis-1MB462/braker3/Njaponicum/braker.gtf`
 - RNA-seq alignments (HISAT2): `~/genome-analysis-1MB462/hisat2/aligned/*.sorted.bam`
@@ -359,6 +354,7 @@ For each gene the average expression level, magnitude of change in expression (e
 - `design`: `~ condition`
 - reads with <10 counts were removed
 
+(_default parameters were otherwise used_)<br>
 **Input files:** 
 - `counts_file`: `~/genome-analysis-1MB462/counts/counts.txt`, read count matrix, output from **featureCounts**
 - `sample_file`: `~/genome-analysis-1MB462/counts/sample_table.txt`, metadata file describing how samples are grouped by condition
@@ -369,18 +365,3 @@ For each gene the average expression level, magnitude of change in expression (e
 ├── deseq2_results.csv
 └──  deseq2_dds.rds
 ```
-
-----
-## E. Extra Analysis - Transposable Elements ##
-### 1. de Novo TEs Mapping ###
-
-De novo identification and annotation of repetitive elements on Chr03 are performed using RepeatModeler to generate a custom repeat library, followed by RepeatMasker to annotate and soft‑mask repetitive regions in the assembly.
-
-Transposable element composition of Chr03 is summarised based on the the contribution of different transposable element classes to chromosome 3 using RepeatMasker annotation from the de novo identificiation step. These results are then compared qualitatively with genome‑wide repeat proportions reported by Zhou et al. (2023).
-
-< incomplete section :o >
-
-### 2. Differential TEs Expression ###
-Differential transposable elements expression is conducted using DESeq2, to identify TE with significant expression differences between conditions.
-
-< incomplete section :o >
