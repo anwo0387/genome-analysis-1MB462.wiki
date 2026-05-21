@@ -3,7 +3,7 @@
 ## A. Data Preprocessing ##
 
 ### 1. Reads Quality Control ###
-Quality control of the Illumina DNA and RNA reads was performed using **FastQC** to detect potential issues in downstream analyses. It evaluates read-level sequencing quality, including base quality scores, GC content, and sequence duplication levels. <br>
+Quality control of the Illumina DNA and RNA reads was performed using **FastQC** to detect potential issues in downstream analyses. It evaluates read-level sequencing quality, including base quality scores, GC content, and sequence duplication levels.<br>
 An aggregated overview of quality metrics across all samples was generated with **MultiQC** for both RNA and DNA reads.
 
 #### 1.i. CONFIGURATIONS ####
@@ -282,20 +282,28 @@ wget -O Physcomitrium_patens_one_protein_per_gene.fasta \
 ```
 
 ### Functional annotation ###
+The functional annotation is performed using **EggNOG-mapper**, assigning putative functions to predicted protein-coding genes (output of **BRAKER3**) based on orthology with proteins in the eggNOG database specific to Embryophyta. The transferred functional annotations transferred from orthologs include Gene Ontology terms, functional description, protein domains (Pfam). 
 
-searching for conserved single‑copy orthologs.
-Functional annotation is performed using EggNOG-mapper, assigning putative functions to predicted genes based on orthology.
-
-< incomplete section :o >
 #### 1.i Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
-**Module version:** ``<br>
-**Relevant parameters:** <br>
-**Input files:** 
+**Module version:** `eggnog-mapper/2.1.13`<br>
+**Relevant parameters:**
+- `--itype proteins`: protein sequences as input
+- `-m diamond`: fast similarity search using DIAMOND
+- `--tax_scope 33090`: Embryophyta only
+- `--pfam_realign realign`: improves domain annotation accuracy
+- `--go_evidence non-electronic`: use curated GO annotations
+- `--report_orthologs`: reports orthologous gene relationships
+
+**Input files:** Predicted proteins sequences from **BRAKER3** output; `~/genome-analysis-1MB462/braker3/Njaponicum/Augustus/augustus.hints.aa`<br>
+**Output files:** in order, functional annotation table, sequence similarity hits, identified orthologs, protein domain annotations
 ```
-```
-**Output files:**
-```
+~/genome-analysis-1MB462/eggnog/Njaponicum/
+├── Njaponicum.emapper.annotations
+├── Njaponicum.emapper.hits
+├── Njaponicum.emapper.seed_orthologs
+├── Njaponicum.emapper.pfam
+
 ```
 
 ### Assembly completeness ###
