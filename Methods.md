@@ -12,6 +12,7 @@ An aggregated overview of quality metrics across all samples was generated with 
 **Input file(s):** Illumina DNA reads source files from project raw data directory,  
 `/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R*.fastq.gz`<br>
 **Relevant parameters:**  FastQC: `--threads 2` for parallel processing using 2 cores<br>
+(_default parameters were otherwise used_)<br>
 **Output file(s):**  
 Individual FastQC reports: 
 ```
@@ -47,6 +48,7 @@ Paired-end reads were processed simultaneously to preserve the alignment informa
 - `SLIDINGWINDOW:4:15` : trims when average quality in 4-base window is < 15
 - `MINLEN:36` : discards reads shorter than 36 bp after trimming  
 
+(_default parameters were otherwise used_)<br>
 **Input file(s):** raw Illumina RNA reads from the project source data directory,<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R1.fastq.gz`, `/chr3_illumina_R2.fastq.gz`  
 **Output file(s):** trimmed Illumina DNA reads (both paired and unpaired) ready to be used in the subsequent analysis.
 ```
@@ -86,6 +88,7 @@ The final output consists of assembled contigs representing the moss' chromosome
 - `oeaThreads=2` : threads for overlap detection
 - `cnsThreads=2` : threads for consensus generation
 
+(_default parameters were otherwise used_)<br>
 **Input file(s):** Nanopore reads from the project source data directory,<br>`/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_clean_nanopore.fq.gz`<br>
 **Output file(s):**<br>
 Key output files
@@ -102,7 +105,7 @@ Short, high-quality Illumina DNA reads (untrimmed) were aligned to the draft _Ca
 #### 2.i. Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:** `BWA/0.7.19-GCCcore-13.3.0`, `SAMtools/1.22.1-GCC-13.3.0`<br> 
-**Relevant parameters:** NA - default parameters<br>
+**Relevant parameters:** _default parameters were used_ <br>
 **Input file(s):**
 - Assembly (Nanopore, Canu); `REF=${WORKDIR}/canu/canu_njaponicum_chr3.contigs.fasta`
 - Untrimmed Illummina Reads; `READS_DIR=/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/genomics_chr3_data/chr3_illumina_R1.fastq.gz`, `chr3_illumina_R1.fastq.gz`<br>
@@ -119,7 +122,7 @@ The polishing of the _BWA_ assembly was carried out with **Pilon**, using the Il
 #### 3.i. Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `Pilon/1.24-Java-17`,`SAMtools/1.22-GCC-13.3.0`<br>
-**Relevant parameters:** NA - default parameters<br>
+**Relevant parameters:**_ default parameters were used_ <br>
 **Input files:** 
 - Reference: `~/genome-analysis-1MB462/canu/canu_njaponicum_chr3.contigs.fasta`
 - BAM: `~/genome-analysis-1MB462/bwa/chr3.sorted.bam`
@@ -138,7 +141,7 @@ The quality of the polished assembly was evaluated using **QUAST**. The polished
 #### 4.i Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `QUAST/5.3.0-gfbf-2024a`<br>
-**Relevant parameters:** NA - default parameters<br>
+**Relevant parameters:**_default parameters were used_ <br>
 **Input files:** 
 - _Canu_ Assembly: `~/genome-analysis-1MB462/canu/canu_njaponicum_chr3.contigs.fasta`
 - _Pilon_ Assembly:`~/genome-analysis-1MB462/pilon/chr3_pilon_round1.fasta`
@@ -167,15 +170,15 @@ All output SAM files were then converted by **SAMtools** into sorted and indexed
 #### 1.i Configurations - Chr3 Indexing ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `HISAT2/2.2.1-gompi-2024a`, `SAMtools/1.22-GCC-13.3.0`<br>
-**Relevant parameters:** <br>
+**Relevant parameters:**_default parameters were used_ <br>
 **Input files:** Reference genome:`chr3_pilon_round1.fasta`<br>
 **Output files:** HISAT2 index files (e.g., `chr3.1.ht2`, `chr3.2.ht2`)
 
 #### 1.ii Configurations - RNA reads alignment ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `HISAT2/2.2.1-gompi-2024a`, `SAMtools/1.22-GCC-13.3.0`<br>
-**Relevant parameters:** `-dta`: Downstream Transcriptome Assembly. Adapted to transcriptome assembly and gene annotatation workflows as it reports longer and more consistent alignments suited for transcriptomic analyses.
-
+**Relevant parameters:** `-dta`: Downstream Transcriptome Assembly. Adapted to transcriptome assembly and gene annotatation workflows as it reports longer and more consistent alignments suited for transcriptomic analyses.<br>
+(_default parameters were otherwise used_)<br>
 **Input files:** 
 - HISAT2 index from Chr3 Indexing `~/genome-analysis-1MB462/hisat2/index_chr3/chr3`, 
 - RNA-seq reads (paired-end) from project raw `data directory ~/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/*.fq.gz`<br>
@@ -203,7 +206,7 @@ The structural annotation is divided into 3 steps (and three slurm jobs):
 - small contigs (<50 kb) were removed
 - produced a custom _de novo_ repeat library.
 2. Softmasking with `RepeatMasker`
-- produced a softmask version of the chromosome 3 assembly where repetitive regions were masked using the repeat library from step 1.
+- produced a softmask version of the chromosome 3 assembly where the sequence was preserved but repetitive regions were masked using the repeat library from step 1 (this is what soft-masking means).
 3. Structural annotation with `BRAKER3`
 - sources for the genomic features identification: _Niphotrichum japonicum_ RNA-seq reads and _Physcomitrium patens_ proteins as protein evidence for gene prediction from _Ceratodon purpureus_
 - produced an annotated chromosome 3 assembly based on the softmask assembly generated by RepeatMasker and the protein evidences from RNA-seq reads and _P. patens_ proteins.
@@ -213,6 +216,8 @@ The structural annotation is divided into 3 steps (and three slurm jobs):
 **Module version:** `RepeatModeler/2.0.7`<br>
 **Relevant parameters:** <br>
 - MINLEN: 50000, minimum length of contigs
+
+(_default parameters were otherwise used_)<br>
 **Input files:** 
 - Polished chromosome 3 assembly, `~/genome-analysis-1MB462/pilon/chr3_pilon_round1.fasta`
 
@@ -230,10 +235,11 @@ The structural annotation is divided into 3 steps (and three slurm jobs):
 - `-xsmall`: soft masking; preserve sequence but mask repeats.
 - `-lib`: custom repeat library from RepeatModeler (`Njap_db-families.fa`)
 
+(_default parameters were otherwise used_)<br>
 **Input files:** 
 - Filtered chromosome 3 assembly from **RepeatModeler**, `~/genome-analysis-1MB462/repeatmasking/assembly.min50000.fa`
 - _de novo_ repeat library from **RepeatModeler**, `~/genome-analysis-1MB462/repeatmasking/Njap_db-families.fa`
-```
+
 **Output files:** among others; chr3 assembly with masked repeats, annotation of repeat hits, summary statistics,...
 ```
 ~/genome-analysis-1MB462/repeatmasking/
@@ -246,12 +252,14 @@ The structural annotation is divided into 3 steps (and three slurm jobs):
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Execution method:** `Singularity` container (braker3.sif)
 Singularity configuration files:
+
 ```
 singularity exec \
 -B /gorilla/home/USER:/gorilla/home/USER \
 /crex/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/braker3.sif \
 cp -r /opt/Augustus/config/. /gorilla/home/USER/bin/augustus_config/
-``` 
+```
+
 **Relevant parameters:**
 - `export AUGUSTUS_CONFIG_PATH=/home/anwo0387/genome-analysis-1MB462/bin/augustus_config`
 - `--genome:` soft-masked genome assembly
@@ -261,7 +269,6 @@ cp -r /opt/Augustus/config/. /gorilla/home/USER/bin/augustus_config/
 - `--species=Niphotrichum_japonicum`: specifies training species name
 
 (_default parameters were otherwise used_)<br>
-
 **Input files:** 
 - Soft masked chr3 assembly, `~/genome-analysis-1MB462/repeatmasking/assembly.min50000.softmasked.fa`
 - As main evidence, species-specific RNA-seq reads, `~/genome-analysis-1MB462/hisat2/aligned/chr3_Aligned.sortedByCoord.out.bam`
@@ -298,18 +305,21 @@ Functional annotation is performed using EggNOG-mapper, assigning putative funct
 ```
 
 ### Assembly completeness ###
-Assembly completeness is assessed using BUSCO, by searching for conserved single‑copy orthologs.
+The completeness of the predicted gene set was assessed using **BUSCO** (_Benchmarking Universal Single-Copy Orthologs_). This tool evaluated gene annotation by searching for highly conserved, single‑copy orthologs in a given lineage.
 
-< incomplete section :o >
+BUSCO analysis was done usings the *embryophyta_odb10* lineage dataset, which contains conserved orthologous genes expected in land plants. The results were summarized as proportions of complete (fully recovered), fragmented and missing genes, allowing to estimate the overall quality and completeness of the gene annotation.
+
 #### 1.i Configurations ####
 **Software environment:** UPPMAX (Pelle cluster)<br>
-**Module version:** ``<br>
-**Relevant parameters:** <br>
-**Input files:** 
+**Module version:** `BUSCO/5.8.2`<br>
+**Relevant parameters:** `-l` = `LINEAGE=embryophyta_odb10`, `-m = protein` to evaluate the predicted protein sequences <br>
+(_default parameters were otherwise used_)<br>
+**Input files:** predicted protein sequences by BRAKER3 `~/genome-analysis-1MB462//braker3/Njaponicum/Augustus/augustus.hints.aa`<br>
+**Output files: ** summary and detailed completeness scores<br>
 ```
-```
-**Output files:**
-```
+~/genome-analysis-1MB462/busco/braker3_chr3/
+├── short_summary.txt         # Summary of completeness scores
+└──  full_table.tsv            # Detailed gene-level BUSCO results
 ```
 
 ----
