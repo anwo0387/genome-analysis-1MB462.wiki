@@ -1,12 +1,10 @@
-# Methods #
-----
-## A. Data Preprocessing ##
+# A. Data Preprocessing #
 
-### 1. Reads Quality Control ###
+## 1. Reads Quality Control ##
 Quality control of the Illumina DNA and RNA reads was performed using **FastQC** to detect potential issues in downstream analyses. It evaluates read-level sequencing quality, including base quality scores, GC content, and sequence duplication levels.<br>
 An aggregated overview of quality metrics across all samples was generated with **MultiQC** for both RNA and DNA reads.
 
-#### 1.i. Configurations ####
+### 1.i. Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:** `FastQC/0.12.1-Java-17`, `MultiQC/1.28-foss-2024a`<br>
 **Input file(s):** Illumina DNA reads source files from project raw data directory,  
@@ -26,17 +24,17 @@ Aggregated MultiQC report:
 └── multiqc_report.html
 ```
 
-#### 1.ii. RNA reads specific configurations ####
+### 1.ii. RNA reads specific configurations ###
 Same paramaters as the DNA reads, only the input files changed (the output files structure remained the same).
 **Input file(s):** raw Illumina RNA reads from the project source data directory,<br>
 `/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/transcriptomic_data/*_f*.fq.gz`<br>
 
-### 2. Reads Trimming ###
+## 2. Reads Trimming ##
 After the initial quality assessment using **FastQC**, **Trimmomatic** was ran on the raw Illumina reads in order to remove adapter, trim low-quality regions in reads and crop the end and starts regions of reads whenever the quality was low.
 
 Paired-end reads were processed simultaneously to preserve the alignment information.
 
-#### 2.i Configurations ####
+### 2.i Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)  
 **Module(s) used:** Trimmomatic/0.39-Java-17  
 **Relevant parameters:**
@@ -63,21 +61,21 @@ Paired-end reads were processed simultaneously to preserve the alignment informa
 > The Illumina DNA reads were first to go through the quality control, trimming and the quality re-assessment post-trimming. The overall quality was initially high and did not improve dramatically after trimming (). More information in the results section. <br>
 >RNA reads having a similar starting quality, it was decided to not trimmed them and use the raw Illumina reads for the subsequent analysis.
 
-### 3. Post-Trimming Quality Control ###
+## 3. Post-Trimming Quality Control ##
 A quality control was performed on trimmed Illumina DNA reads was done again post trimming with the same settings as initially. Only the input files changed (the output files architecture stayed the same).
 
-#### 3.i Configurations ####
+### 3.i Configurations ###
 **Input file(s):**<br> trimmed Illumina DNA reads (both paired and unpaired) `~/genome-analysis-1MB462/trimmed/*_f*.fq.gz`
 
 ----
-## B. Genome Assembly ## 
+# B. Genome Assembly #
 
-### 1. de novo Assembly ###
+## 1. de novo Assembly ##
 De novo genome assembly of chromosome 3 was performed using the assembler **Canu** and nanopore long reads for which Canu was specifically developped.<br>
 Prior to assembly, reads were processed; sequencing errors were corrected, low quality regions trimmed as part of Canu module. <br>
 The final output consists of assembled contigs representing the moss' chromosome 3, intermediate files for reads correction and trimming, and assembly statistics.
 
-#### 1.i. Configurations ####
+### 1.i. Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:**`canu` and `SAMtools/1.22.1-GCC-13.3.0`<br> 
 **Relevant parameters:**
@@ -99,10 +97,10 @@ Key output files
 ├── canu_njaponicum_chr3.trimmedReads.fasta.gz : trimmed reads used for assembly
 └── canu_njaponicum_chr3.report : assembly summary statistics
 ```
-### 2. Mapping of Illumina reads ###
+## 2. Mapping of Illumina reads ##
 Short, high-quality Illumina DNA reads (untrimmed) were aligned to the draft _Canu-assembled_ chromosome 3 using **BWA**. This step aimed to detect and correct sequencing errors, such as mismatches and small insertions or deletions (indels), thereby improving the overall accuracy of the chr3 assembly.
 
-#### 2.i. Configurations ####
+### 2.i. Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module(s) version:** `BWA/0.7.19-GCCcore-13.3.0`, `SAMtools/1.22.1-GCC-13.3.0`<br> 
 **Relevant parameters:** _default parameters were used_ <br>
@@ -116,10 +114,10 @@ Short, high-quality Illumina DNA reads (untrimmed) were aligned to the draft _Ca
 ├── chr3.sorted.bam : sorted BAM files with aligned reads
 └── chr3.sorted.bam.bai : BAM index file
 ```
-### 3. Assembly polishing ###
+## 3. Assembly polishing ##
 The polishing of the _BWA_ assembly was carried out with **Pilon**, using the Illumina reads mapped with BAM to improve base‑level accuracy of chr3 assembly. This step resulted in the generation of an updated chr3 assembly with improved base-call and base accuracy (along with detected variants and a summary of changes).
 
-#### 3.i. Configurations ####
+### 3.i. Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `Pilon/1.24-Java-17`,`SAMtools/1.22-GCC-13.3.0`<br>
 **Relevant parameters:**_ default parameters were used_ <br>
@@ -135,10 +133,10 @@ The polishing of the _BWA_ assembly was carried out with **Pilon**, using the Il
 └── chr3_pilon_round1.changes: Summary of all corrections made
 ```
 
-### 4. Assembly QC with QUAST ###
+## 4. Assembly QC with QUAST ##
 The quality of the polished assembly was evaluated using **QUAST**. The polished assembly was compared to the _Canu_ assembly to assess if the processing after Canu improved the quality and completeness of the assembly. Multiple statistics were generated to support this; contig length, GC content, N50,...
 
-#### 4.i Configurations ####
+### 4.i Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `QUAST/5.3.0-gfbf-2024a`<br>
 **Relevant parameters:**_default parameters were used_ <br>
@@ -157,20 +155,20 @@ The quality of the polished assembly was evaluated using **QUAST**. The polished
 ```
 
 ----
-## C. Mapping and Genome Annotation ##
-### 1. Mapping of RNA reads ###
+# C. Mapping and Genome Annotation #
+## 1. Mapping of RNA reads ##
 Illumina RNA‑seq reads were aligned to the polished genome assembly (generated by **Pilon**) using **HISAT2** through 2 steps (and 2 slurm jobs). First, it generated an index of the chromosome 3 assembly. Second, RNA reads, both forward (R1) and reverse (R2), were aligned in paired-end mode to this indexed reference. <br>
 2 alignment strategies were applied. First, reads from all samples were aligned to the same reference, and the resulting alignments were merged, and used for downstream tool such as **BRAKER3**. Second, each sample was aligned independently, with parallel processing and per-sample quality control.<br>
 All output SAM files were then converted by **SAMtools** into sorted and indexed BAM files, used for downstream analyses, representing the genomic alignment of RNA-seq reads. 
 
-#### 1.i Configurations - Chr3 Indexing ####
+### 1.i Configurations - Chr3 Indexing ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `HISAT2/2.2.1-gompi-2024a`, `SAMtools/1.22-GCC-13.3.0`<br>
 **Relevant parameters:**_default parameters were used_ <br>
 **Input files:** Reference genome:`chr3_pilon_round1.fasta`<br>
 **Output files:** HISAT2 index files (e.g., `chr3.1.ht2`, `chr3.2.ht2`)
 
-#### 1.ii Configurations - RNA reads alignment ####
+### 1.ii Configurations - RNA reads alignment ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `HISAT2/2.2.1-gompi-2024a`, `SAMtools/1.22-GCC-13.3.0`<br>
 **Relevant parameters:** `-dta`: Downstream Transcriptome Assembly. Adapted to transcriptome assembly and gene annotatation workflows as it reports longer and more consistent alignments suited for transcriptomic analyses.<br>
@@ -195,7 +193,7 @@ Indexed BAM:
 └── Heat_treated_42_12h_*.sorted.bam.bai
 ```
 
-### 2. Structural annotation ###
+## 2. Structural annotation ##
 Structural annotation of the genome is performed based on RNA‑seq evidence, enabling the identification of gene models, using `RepeatModeler`, `RepeatMasking`, and `BRAKER3`.<br>
 The structural annotation is divided into 3 steps (and three slurm jobs):
 1. Assembly preparation with `RepeatModeler`
@@ -207,7 +205,7 @@ The structural annotation is divided into 3 steps (and three slurm jobs):
 - sources for the genomic features identification: _Niphotrichum japonicum_ RNA-seq reads and _Physcomitrium patens_ proteins as protein evidence for gene prediction from _Ceratodon purpureus_
 - produced an annotated chromosome 3 assembly based on the softmask assembly generated by RepeatMasker and the protein evidences from RNA-seq reads and _P. patens_ proteins.
 
-#### 2.i Configurations - RepeatModeler ####
+### 2.i Configurations - RepeatModeler ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `RepeatModeler/2.0.7`<br>
 **Relevant parameters:** `MINLEN = 50000`, minimum length of contigs<br>
@@ -222,7 +220,7 @@ The structural annotation is divided into 3 steps (and three slurm jobs):
 └── assembly.min50000.fa
 ```
 
-#### 2.ii Configurations - RepeatMasker ####
+### 2.ii Configurations - RepeatMasker ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `RepeatMasker/4.2.1`<br>
 **Relevant parameters:** 
@@ -242,7 +240,7 @@ The structural annotation is divided into 3 steps (and three slurm jobs):
 └── assembly.min50000.fa.tbl
 ```
 
-#### 2.iii Configurations - BRAKER3 ####
+### 2.iii Configurations - BRAKER3 ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Execution method:** `Singularity` container (braker3.sif)
 Singularity configuration files:
@@ -281,10 +279,10 @@ wget -O Physcomitrium_patens_one_protein_per_gene.fasta \
 └── proteins.fa
 ```
 
-### Functional annotation ###
+## Functional annotation ##
 The functional annotation is performed using **EggNOG-mapper**, assigning putative functions to predicted protein-coding genes (output of **BRAKER3**) based on orthology with proteins in the eggNOG database specific to Embryophyta. The transferred functional annotations transferred from orthologs include Gene Ontology terms, functional description, protein domains (Pfam). 
 
-#### 1.i Configurations ####
+### 1.i Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `eggnog-mapper/2.1.13`<br>
 **Relevant parameters:**
@@ -306,12 +304,12 @@ The functional annotation is performed using **EggNOG-mapper**, assigning putati
 
 ```
 
-### Assembly completeness ###
+## Assembly completeness ##
 The completeness of the predicted gene set was assessed using **BUSCO** (_Benchmarking Universal Single-Copy Orthologs_). This tool evaluated gene annotation by searching for highly conserved, single‑copy orthologs in a given lineage.
 
 BUSCO analysis was done usings the *embryophyta_odb10* lineage dataset, which contains conserved orthologous genes expected in land plants. The results were summarized as proportions of complete (fully recovered), fragmented and missing genes, allowing to estimate the overall quality and completeness of the gene annotation.
 
-#### 1.i Configurations ####
+### 1.i Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `BUSCO/5.8.2`<br>
 **Relevant parameters:** `-l` = `LINEAGE = embryophyta_odb10`, `-m = protein` to evaluate the predicted protein sequences <br>
@@ -325,13 +323,13 @@ BUSCO analysis was done usings the *embryophyta_odb10* lineage dataset, which co
 ```
 
 ----
-## D. Pattern of Gene Expression ##
-### 1. RNA Reads count ###
+# D. Pattern of Gene Expression #
+## 1. RNA Reads count ##
 The expression levels of genes annotated with BRAKER3 were quantified using **featureCounts** (Subread package). RNA reads previoulsy aligned by **HISAT2** to the chromosome 3 were assigned by **featureCounts** to exons based on gene annotations generated by **BRAKER3**.
 Only properly aligned paired reads were considered.<br>
 Resulting of this was a gene-level read count matrix allowing to quantify the number of RNA fragments mapping to annotated genes for all 6 RNA-seq samples (3 controls and 3 treatments).
 
-#### 1.i Configurations ####
+### 1.i Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `Subread/2.1.1-GCC-13.3.0`<br>
 **Relevant parameters:**
@@ -349,12 +347,12 @@ Resulting of this was a gene-level read count matrix allowing to quantify the nu
 
 **Output files:** Gene level read counts, i.e., an expression matrix: `~/genome-analysis-1MB462/counts/counts.txt`
 
-### 2. Differential Gene Expression ###
+## 2. Differential Gene Expression ##
 Differential gene expression analysis is conducted using **DESeq2**, allowing the identification of genes with significant expression differences between experimental conditions (_control_ and _heat_).<br>
 The DESeq() function was applied to the gene expression matrix to normalise the read counts, estimate variability, and statistically test what genes (if any) were expressed differently between conditions. <br>
 For each gene the average expression level, magnitude of change in expression (expressed as log 2 fold change), the raw p-value, and p-value adjusted for multitesting were calculated. 
 
-#### 2.i Configurations ####
+### 2.i Configurations ###
 **Software environment:** UPPMAX (Pelle cluster)<br>
 **Module version:** `DESeq2` R package (R code)<br>
 **Relevant parameters:**
