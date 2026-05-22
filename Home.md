@@ -65,8 +65,13 @@ A total of 64 GB of disk space is available for this project. To use this spac
 Large intermediate files generated during the analysis are removed once they are no longer needed and after results have been validated. To further reduce storage usage, large files such as FASTQ, SAM, and BAM files are stored in compressed format. Files are decompressed on the fly during processing, whenever supported by the software, to minimize disk usage while maintaining reproducibility.
 
 ### Directories Structure
-Slurm jobs in `https://github.com/anwo0387/genome-analysis-1MB462` <br>
+Slurm jobs in `https://github.com/anwo0387/genome-analysis-1MB462`, Github <br>
 <img width="203" height="792" alt="image" src="https://github.com/user-attachments/assets/4160ac2a-cc0d-4068-a7fa-23409291fde2" />
+
+Data, output and slurm jobs on Uppmax, `/gorilla/home/anwo0387/genome-analysis-1MB462`<br>
+<img width="453" height="581" alt="Screenshot 2026-05-22 151227" src="https://github.com/user-attachments/assets/3ad8d660-209d-4dc3-808d-430fa9f5a74b" /><br>
+<img width="445" height="570" alt="image" src="https://github.com/user-attachments/assets/ee65852c-93c8-4e4b-bd75-4173e8608dbf" />
+
 
 ## Disclosure on use of AI tools
 DeepL LLM was used to provide grammar and style revisions of documentation on Github.
