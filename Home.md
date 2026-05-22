@@ -38,8 +38,7 @@ Using the source data provided by Zhou et al. (2023) — including Illumina 
 No 🧪 extra analyses :(
 
 ## Pipeline
-
-![project pipeline](https://github.com/anwo0387/genome-analysis-1MB462/blob/main/Project%20Plan03.drawio.svg)
+<img width="509" height="2151" alt="Project Plan02 drawio" src="https://github.com/user-attachments/assets/f87bac42-c7e5-4684-9a6c-726b715856b1" />
 
 ## Timeframe
 
@@ -66,77 +65,8 @@ A total of 64 GB of disk space is available for this project. To use this spac
 Large intermediate files generated during the analysis are removed once they are no longer needed and after results have been validated. To further reduce storage usage, large files such as FASTQ, SAM, and BAM files are stored in compressed format. Files are decompressed on the fly during processing, whenever supported by the software, to minimize disk usage while maintaining reproducibility.
 
 ### Directories Structure
-
-```
-genome_analyses/
-├── analyses/
-│   ├── 01_preprocessing/
-│   │   ├── fastqc_trimmed/
-│   │   ├── fastqc_raw/
-│   │   └── trimming/
-│   │
-│   ├── 02_genome_assembly/
-│   │   ├── canu_settings/
-│   │   ├── pilon_settings/
-│   │   ├── quast_settings/
-│   │   │   └── quast_report/
-│   │   └── merqury_settings/
-│   │       └── merqury_report/
-│   │
-│   ├── 03_mapping/
-│   │   └── star_settings/
-│   │
-│   ├── 04_annotation/
-│   │   ├── braker3_settings/
-│   │   ├── BUSCO_settings/
-│   │   │   └── BUSCO_report/
-│   │   └── eggNOGmapper_settings/
-│   │
-│   ├── 05_gene_expression/
-│   │   ├── HTSeq_settings/
-│   │   └── DESeq2_settings/
-│   │       └── DESeq2_report/
-│   │
-│   └── 06_transposable_element_expression/
-│       ├── repeatmodeler_settings/
-│       ├── repeatmasker_settings/
-│       ├── TE_featureCounts_settings/
-│       └── TE_DESeq2_settings/
-│
-├── code/
-│   ├── 00_gather_data.sh
-│   ├── 01_preprocessing.sh
-│   ├── 02_genome_assembly.sh
-│   ├── 03_mapping.sh
-│   ├── 04_annotation.sh
-│   ├── 05_gene_expression.sh
-│   └── 06_transposable_element_expression.sh
-│
-└── data/
-    ├── 01_preprocessing/
-    │   ├── illumina_DNA_trimmed/
-    │   └── illumina_RNA_trimmed/
-    │
-    ├── 02_genome_assembly/
-    │   ├── long_reads_assembly/
-    │   └── polished_genome_assembly/
-    │
-    ├── 03_mapping/
-    │   └── RNA_mapping/
-    │
-    ├── 04_annotation/
-    │   ├── structural_annotation/
-    │   └── functional_annotation/
-    │
-    ├── 05_gene_expression/
-    │   └── HTSeq_counts/
-    │
-    └── 06_transposable_element_expression/
-        ├── repeat_annotation/
-        ├── TE_counts/
-        └── TE_differential_expression/
-
-```
+Slurm jobs in `https://github.com/anwo0387/genome-analysis-1MB462` <br>
+<img width="203" height="792" alt="image" src="https://github.com/user-attachments/assets/4160ac2a-cc0d-4068-a7fa-23409291fde2" />
 
 ## Disclosure on use of AI tools
 DeepL LLM was used to provide grammar and style revisions of documentation on Github.
