@@ -51,3 +51,8 @@
 
 [reads-count]: https://github.com/anwo0387/genome-analysis-1MB462/wiki/02.-Methods#4-assembly-completeness
 [diff-exp]: https://github.com/anwo0387/genome-analysis-1MB462/wiki/02.-Methods#2-differential-gene-expression
+
+[res-prepro]: https://github.com/anwo0387/genome-analysis-1MB462/wiki/03.A-Results-%E2%80%90-Data-Preprocessing
+[res-ass]: https://github.com/anwo0387/genome-analysis-1MB462/wiki/03.B-Results-%E2%80%90-Genome-Assembly
+[res-map]: https://github.com/anwo0387/genome-analysis-1MB462/wiki/03.C-Results-%E2%80%90-Mapping-and-Genome-Annotation
+[res-exp]: https://github.com/anwo0387/genome-analysis-1MB462/wiki/03.D-Results-%E2%80%90-Pattern-of-Gene-Expression
