@@ -3,33 +3,37 @@
 * [Project Plan][project-plan]
 * [Analyses & Pipeline][pipeline]
 * [Data Management][dm]
+
 ## Methods
 ### Data Preprocessing
 * [Reads Quality Control][qc]
 * [Reads Trimming][trimming]
+
 ### Genome Assembly
 * [de novo Assembly][de-novo]
 * [Mapping of Illumina reads][mapping-dna]
 * [Assembly polishing][polishing]
 * [Assembly QC with QUAST][quast-qc]
-* [Assembly QC with Merqury][merq-qc]
+
 ### Mapping and Genome Annotation
 * [Mapping of RNA reads][mapping-rna]
 * [Structural annotation][struct-annot]
 * [Functional annotation][fun-annot]
 * [Assembly completeness][busco]
+
 ### Pattern of Gene Expression
 * [RNA Reads count][reads-count]
 * [Differential Gene Expression][diff-exp]
+
 ### Extra Analysis - TEs
 * [de Novo TEs Mapping][mapping-tes]
 * [Differential TEs Expression][diff-tes]
+
 ## Results
 * [Data Preprocessing][res-prepro]
 * [Genome Assembly][res-ass]
 * [Mapping and Genome Annotation][res-map]
 * [Pattern of Gene Expression][res-exp]
-* [Extra Analysis - TEs][res-tes]
 
 [home]: https://github.com/myproject/wiki/Home
 [project-plan]: https://github.com/anwo0387/genome-analysis-1MB462/wiki/Home
