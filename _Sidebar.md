@@ -25,10 +25,6 @@
 * [RNA Reads count][reads-count]
 * [Differential Gene Expression][diff-exp]
 
-### Extra Analysis - TEs
-* [de Novo TEs Mapping][mapping-tes]
-* [Differential TEs Expression][diff-tes]
-
 ## Results
 * [Data Preprocessing][res-prepro]
 * [Genome Assembly][res-ass]
